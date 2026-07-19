@@ -162,7 +162,15 @@ function Portfolio() {
               <li><Target size={16}/> Trường ĐH Kinh tế – ĐHQGHN</li>
               <li><Mail size={16}/> 25051270@vnu.edu.vn</li>
             </ul>
+            <div className="about-goal">
+              <h4><Target size={16}/> Mục tiêu học tập</h4>
+              <p>
+                Thành thạo kỹ năng số cốt lõi, sử dụng AI có trách nhiệm và hiệu quả trong học tập,
+                đồng thời rèn luyện tư duy phản biện để ứng dụng công nghệ vào ngành Kinh tế Quốc tế.
+              </p>
+            </div>
           </div>
+
 
           <div className="about-right">
             <div className="glass-card reveal">
