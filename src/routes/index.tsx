@@ -15,8 +15,8 @@ export const Route = createFileRoute("/")({
     meta: [
       { title: "Portfolio – Dương Thị Yến Ngọc | Nhập môn CNS & AI" },
       { name: "description", content: "Portfolio kỹ thuật số cá nhân của Dương Thị Yến Ngọc – Hành trình học tập môn Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo, ĐH Kinh tế – ĐHQGHN." },
-      { property: "og:title", content: "Portfolio – Dương Thị Yến Ngọc" },
-      { property: "og:description", content: "Hành trình học tập môn Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo." },
+      { property: "og:title", content: "Portfolio – Dương Thị Yến Ngọc | Nhập môn CNS & AI" },
+      { property: "og:description", content: "Portfolio kỹ thuật số cá nhân của Dương Thị Yến Ngọc – Hành trình học tập môn Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo, ĐH Kinh tế – ĐHQGHN." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
