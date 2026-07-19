@@ -6,6 +6,9 @@ import {
   BookOpen, Target, Wrench, Image as ImageIcon, Lightbulb,
   CheckCircle2, TrendingUp, Heart, Code2, Database, Palette,
 } from "lucide-react";
+import yenNgocAsset from "@/assets/yen-ngoc.jpg.asset.json";
+
+const AVATAR_URL = yenNgocAsset.url;
 
 export const Route = createFileRoute("/")({
   head: () => ({
