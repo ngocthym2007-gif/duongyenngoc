@@ -235,9 +235,8 @@ function Portfolio() {
         <div className="gallery">
           {EVIDENCE.map((e, i) => (
             <div key={i} className="ev-card reveal">
-              <a className="ev-img" href={e.file} target="_blank" rel="noreferrer" style={{ background: e.gradient, textDecoration: "none" }}>
-                <FileText size={36} />
-                <span>Xem PDF minh chứng</span>
+              <a className="ev-img ev-img-photo" href={e.file} target="_blank" rel="noreferrer">
+                <img src={EVIDENCE_IMAGES[i][0]} alt={e.title} loading="lazy" />
               </a>
               <div className="ev-body">
                 <h4>{e.title}</h4>
@@ -400,12 +399,14 @@ function ProjectCard({ p, index }: { p: Project; index: number }) {
               <Download size={14}/> Mở PDF Bài {index}
             </a>
           </div>
-          <iframe
-            title={`Minh chứng Bài ${index}`}
-            src={EVIDENCE_FILES[index - 1]}
-            className="pdf-frame"
-            loading="lazy"
-          />
+          <div className="ev-shots">
+            {EVIDENCE_IMAGES[index - 1].map((src, i) => (
+              <a key={i} href={src} target="_blank" rel="noreferrer" className="ev-shot">
+                <img src={src} alt={`Minh chứng Bài ${index} - trang ${i + 1}`} loading="lazy" />
+                <span className="ev-shot-cap">Trang {i + 1}</span>
+              </a>
+            ))}
+          </div>
         </Block>
       </div>
 
@@ -742,6 +743,16 @@ export const EVIDENCE_FILES = [
   "/evidence/bai6-ai-co-trach-nhiem.pdf",
 ];
 
+export const EVIDENCE_IMAGES: string[][] = [
+  ["/evidence/img/bai1-1.jpg", "/evidence/img/bai1-2.jpg", "/evidence/img/bai1-3.jpg"],
+  ["/evidence/img/bai2-1.jpg", "/evidence/img/bai2-2.jpg", "/evidence/img/bai2-3.jpg", "/evidence/img/bai2-4.jpg"],
+  ["/evidence/img/bai3-1.jpg", "/evidence/img/bai3-2.jpg", "/evidence/img/bai3-3.jpg", "/evidence/img/bai3-4.jpg"],
+  ["/evidence/img/bai4-1.jpg", "/evidence/img/bai4-2.jpg", "/evidence/img/bai4-3.jpg", "/evidence/img/bai4-4.jpg", "/evidence/img/bai4-5.jpg", "/evidence/img/bai4-6.jpg", "/evidence/img/bai4-7.jpg"],
+  ["/evidence/img/bai5-1.jpg", "/evidence/img/bai5-2.jpg", "/evidence/img/bai5-3.jpg", "/evidence/img/bai5-4.jpg"],
+  ["/evidence/img/bai6-1.jpg", "/evidence/img/bai6-2.jpg", "/evidence/img/bai6-3.jpg", "/evidence/img/bai6-4.jpg", "/evidence/img/bai6-5.jpg", "/evidence/img/bai6-6.jpg", "/evidence/img/bai6-7.jpg"],
+];
+
+
 const EVIDENCE = [
   { title: "Bài 1 – Quản lý file & thư mục", desc: "Bản PDF minh chứng hệ thống thư mục & quy tắc đặt tên.", gradient: "linear-gradient(135deg,#ffd6e7,#cfe4ff)", file: EVIDENCE_FILES[0] },
   { title: "Bài 2 – Tìm kiếm học thuật", desc: "Bản PDF minh chứng kết quả tìm kiếm & bảng đánh giá nguồn.", gradient: "linear-gradient(135deg,#cfe4ff,#e7dcff)", file: EVIDENCE_FILES[1] },
@@ -1002,4 +1013,11 @@ p{margin:0; color:var(--ink-700)}
 .pdf-btn:hover{transform:translateY(-1px)}
 .pdf-frame{width:100%; height:520px; margin-top:12px; border:1px solid var(--border); border-radius:14px; background:#fff; box-shadow:var(--shadow-sm)}
 @media (max-width: 700px){ .pdf-frame{height:380px} }
+.ev-shots{display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:14px; margin-top:14px}
+.ev-shot{position:relative; display:block; border-radius:14px; overflow:hidden; border:1px solid var(--border); background:#fff; box-shadow:var(--shadow-sm); transition:transform .25s ease, box-shadow .25s ease}
+.ev-shot:hover{transform:translateY(-3px); box-shadow:var(--shadow-md)}
+.ev-shot img{display:block; width:100%; height:auto; aspect-ratio:1/1.35; object-fit:cover; object-position:top center}
+.ev-shot-cap{position:absolute; left:8px; bottom:8px; padding:3px 10px; border-radius:999px; background:rgba(27,35,64,.72); color:#fff; font-size:11px; font-weight:600; letter-spacing:.3px}
+.ev-img-photo{padding:0 !important; overflow:hidden}
+.ev-img-photo img{width:100%; height:100%; object-fit:cover; object-position:top center; display:block}
 `;
