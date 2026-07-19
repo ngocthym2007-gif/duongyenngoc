@@ -130,7 +130,7 @@ function Portfolio() {
               <span className="avatar-ring" />
             </div>
             <h3>Dương Thị Yến Ngọc</h3>
-            <p className="muted">Sinh viên K25 – Kinh tế Quốc tế</p>
+            <p className="muted">Sinh viên K70 – Kinh tế Quốc tế</p>
             <div className="hero-tags">
               <span><Code2 size={14}/> Digital skills</span>
               <span><Sparkles size={14}/> AI literacy</span>
