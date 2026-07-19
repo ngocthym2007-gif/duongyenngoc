@@ -399,23 +399,27 @@ function ProjectCard({ p, index }: { p: Project; index: number }) {
         <Block icon={<BookOpen size={16}/>} title="Quá trình thực hiện">
           <ol className="ol">{p.process.map((x, i) => <li key={i}>{x}</li>)}</ol>
         </Block>
-        <Block icon={<FileText size={16}/>} title="Sản phẩm / minh chứng">
-          <div className="ph pdf-ph">
-            <FileText size={28}/>
-            <span>{p.evidence}</span>
-            <a className="pdf-btn" href={EVIDENCE_FILES[index - 1]} target="_blank" rel="noreferrer">
-              <Download size={14}/> Mở PDF Bài {index}
-            </a>
-          </div>
-          <div className="ev-shots">
-            {EVIDENCE_IMAGES[index - 1].map((src, i) => (
-              <a key={i} href={src} target="_blank" rel="noreferrer" className="ev-shot">
-                <img src={src} alt={`Minh chứng Bài ${index} - trang ${i + 1}`} loading="lazy" />
-                <span className="ev-shot-cap">Trang {i + 1}</span>
+        <div className="block block-wide">
+          <div className="block-title"><FileText size={16}/> Sản phẩm / minh chứng</div>
+          <div className="block-body">
+            <div className="ph pdf-ph">
+              <FileText size={28}/>
+              <span>{p.evidence}</span>
+              <a className="pdf-btn" href={EVIDENCE_FILES[index - 1]} target="_blank" rel="noreferrer">
+                <Download size={14}/> Mở PDF Bài {index}
               </a>
-            ))}
+            </div>
+            <div className="ev-shots">
+              {EVIDENCE_IMAGES[index - 1].map((src, i) => (
+                <a key={i} href={src} target="_blank" rel="noreferrer" className="ev-shot">
+                  <img src={src} alt={`Minh chứng Bài ${index} - trang ${i + 1}`} loading="lazy" />
+                  <span className="ev-shot-cap">Trang {i + 1}</span>
+                </a>
+              ))}
+            </div>
           </div>
-        </Block>
+        </div>
+
       </div>
 
       {p.custom && <div className="proj-custom">{p.custom}</div>}
