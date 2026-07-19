@@ -79,7 +79,7 @@ function Portfolio() {
       <header className="nav">
         <div className="nav-inner">
           <button className="nav-brand" onClick={() => scrollTo("home")}>
-            <span className="brand-dot" /> Yến Ngọc • Portfolio
+            <span className="brand-dot" />&nbsp;Portfolio
           </button>
           <nav className="nav-links">
             {NAV.map((n) => (
