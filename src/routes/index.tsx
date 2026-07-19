@@ -1,24 +1,973 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
+import {
+  FolderTree, Search, Sparkles, Users, Video, ShieldCheck,
+  GraduationCap, Mail, ArrowUp, Menu, X, ChevronRight,
+  BookOpen, Target, Wrench, Image as ImageIcon, Lightbulb,
+  CheckCircle2, TrendingUp, Heart, Code2, Database, Palette,
+} from "lucide-react";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
-  component: Index,
+  head: () => ({
+    meta: [
+      { title: "Portfolio – Dương Thị Yến Ngọc | Nhập môn CNS & AI" },
+      { name: "description", content: "Portfolio kỹ thuật số cá nhân của Dương Thị Yến Ngọc – Hành trình học tập môn Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo, ĐH Kinh tế – ĐHQGHN." },
+      { property: "og:title", content: "Portfolio – Dương Thị Yến Ngọc" },
+      { property: "og:description", content: "Hành trình học tập môn Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: Portfolio,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
+/* ============================================================
+   PORTFOLIO – Dương Thị Yến Ngọc
+   Môn: Nhập môn Công nghệ số & Ứng dụng Trí tuệ nhân tạo
+   Palette: pastel pink + soft blue
+   ============================================================ */
+
+const NAV = [
+  { id: "home", label: "Trang chủ" },
+  { id: "about", label: "Giới thiệu" },
+  { id: "overview", label: "Tổng quan" },
+  { id: "projects", label: "Dự án" },
+  { id: "evidence", label: "Minh chứng" },
+  { id: "skills", label: "Kỹ năng" },
+  { id: "conclusion", label: "Tổng kết" },
+];
+
+function Portfolio() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [showTop, setShowTop] = useState(false);
+
+  // Scroll listener + reveal on scroll
+  useEffect(() => {
+    const onScroll = () => setShowTop(window.scrollY > 400);
+    window.addEventListener("scroll", onScroll);
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) e.target.classList.add("is-visible");
+        });
+      },
+      { threshold: 0.12 }
+    );
+    document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      io.disconnect();
+    };
+  }, []);
+
+  const scrollTo = (id: string) => {
+    setMenuOpen(false);
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+    <div className="portfolio-root">
+      {/* ============ Inline design system ============ */}
+      <style>{css}</style>
+
+      {/* ============ NAV ============ */}
+      <header className="nav">
+        <div className="nav-inner">
+          <button className="nav-brand" onClick={() => scrollTo("home")}>
+            <span className="brand-dot" /> Yến Ngọc • Portfolio
+          </button>
+          <nav className="nav-links">
+            {NAV.map((n) => (
+              <button key={n.id} onClick={() => scrollTo(n.id)}>{n.label}</button>
+            ))}
+          </nav>
+          <button className="nav-toggle" onClick={() => setMenuOpen((v) => !v)} aria-label="Menu">
+            {menuOpen ? <X size={22} /> : <Menu size={22} />}
+          </button>
+        </div>
+        {menuOpen && (
+          <div className="nav-mobile">
+            {NAV.map((n) => (
+              <button key={n.id} onClick={() => scrollTo(n.id)}>{n.label}</button>
+            ))}
+          </div>
+        )}
+      </header>
+
+      {/* ============ HERO ============ */}
+      <section id="home" className="hero">
+        <div className="hero-blob blob-1" />
+        <div className="hero-blob blob-2" />
+        <div className="hero-blob blob-3" />
+        <div className="hero-inner">
+          <div className="hero-copy reveal">
+            <span className="chip">Nhập môn CNS & AI • 2025–2026</span>
+            <h1>Portfolio Kỹ thuật số cá nhân</h1>
+            <p className="hero-sub">
+              Hành trình học tập môn <strong>Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo</strong>
+            </p>
+            <p className="hero-desc">
+              Không gian trực tuyến lưu trữ, trình bày và tự đánh giá quá trình học tập của em thông qua
+              sáu sản phẩm số đã hoàn thành – từ quản lý dữ liệu, tìm kiếm học thuật, viết prompt,
+              hợp tác trực tuyến, sáng tạo nội dung với AI đến sử dụng AI có trách nhiệm.
+            </p>
+            <div className="hero-cta">
+              <button className="btn btn-primary" onClick={() => scrollTo("about")}>Giới thiệu <ChevronRight size={16} /></button>
+              <button className="btn btn-ghost" onClick={() => scrollTo("projects")}>Dự án học tập</button>
+              <button className="btn btn-ghost" onClick={() => scrollTo("evidence")}>Minh chứng</button>
+              <button className="btn btn-ghost" onClick={() => scrollTo("conclusion")}>Tổng kết</button>
+            </div>
+          </div>
+
+          <div className="hero-card reveal">
+            <div className="avatar-wrap">
+              <div className="avatar">YN</div>
+              <span className="avatar-ring" />
+            </div>
+            <h3>Dương Thị Yến Ngọc</h3>
+            <p className="muted">Sinh viên K25 – Kinh tế Quốc tế</p>
+            <div className="hero-tags">
+              <span><Code2 size={14}/> Digital skills</span>
+              <span><Sparkles size={14}/> AI literacy</span>
+              <span><Palette size={14}/> Content creation</span>
+            </div>
+            <div className="hero-stats">
+              <div><b>06</b><span>Nhiệm vụ</span></div>
+              <div><b>08</b><span>Kỹ năng</span></div>
+              <div><b>100%</b><span>Hoàn thành</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ============ ABOUT ============ */}
+      <section id="about" className="section">
+        <SectionHead kicker="About me" title="Giới thiệu bản thân"
+          desc="Một chút về em và mục tiêu xây dựng Portfolio này." />
+        <div className="about-grid">
+          <div className="about-card reveal">
+            <div className="about-avatar">YN</div>
+            <h3>Dương Thị Yến Ngọc</h3>
+            <p className="muted">MSV 25051270 • Lớp QH2025E KTQT 11</p>
+            <ul className="about-info">
+              <li><GraduationCap size={16}/> Ngành: Kinh tế Quốc tế</li>
+              <li><BookOpen size={16}/> Khoa: Kinh tế Quốc tế</li>
+              <li><Target size={16}/> Trường ĐH Kinh tế – ĐHQGHN</li>
+              <li><Mail size={16}/> 25051270@vnu.edu.vn</li>
+            </ul>
+          </div>
+
+          <div className="about-right">
+            <div className="glass-card reveal">
+              <h4>Sở thích cá nhân</h4>
+              <div className="interest-list">
+                {[
+                  ["Học công nghệ số", <Code2 size={18}/>],
+                  ["Khám phá AI", <Sparkles size={18}/>],
+                  ["Sáng tạo nội dung", <Palette size={18}/>],
+                  ["Quản lý dữ liệu", <Database size={18}/>],
+                  ["Làm việc nhóm", <Users size={18}/>],
+                  ["Đọc & phản biện", <BookOpen size={18}/>],
+                ].map(([t, ic], i) => (
+                  <div key={i} className="interest">
+                    <span className="interest-ic">{ic as any}</span>
+                    <span>{t as any}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="glass-card reveal">
+              <h4>Mục tiêu của Portfolio</h4>
+              <ul className="goal-list">
+                <li><CheckCircle2 size={16}/> Hệ thống hóa toàn bộ các bài tập cuối kỳ của môn học.</li>
+                <li><CheckCircle2 size={16}/> Chứng minh năng lực sử dụng công cụ số và AI trong học tập.</li>
+                <li><CheckCircle2 size={16}/> Lưu trữ sản phẩm cá nhân để dễ truy cập, chia sẻ, phát triển sau này.</li>
+                <li><CheckCircle2 size={16}/> Rèn luyện kỹ năng trình bày, phân tích, phản biện và tự đánh giá.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ============ OVERVIEW / TIMELINE ============ */}
+      <section id="overview" className="section section-alt">
+        <SectionHead kicker="Project overview" title="Tổng quan hành trình học tập"
+          desc="Sáu nhiệm vụ cốt lõi, được triển khai theo trình tự từ nền tảng đến nâng cao." />
+        <div className="timeline">
+          {TASKS.map((t, i) => (
+            <div key={t.id} className={`tl-item ${i % 2 ? "right" : "left"} reveal`}>
+              <div className="tl-dot"><t.icon size={18}/></div>
+              <div className="tl-card">
+                <span className="tl-num">Nhiệm vụ {i + 1}</span>
+                <h4>{t.title}</h4>
+                <p>{t.short}</p>
+                <div className="progress"><span style={{ width: "100%" }} /></div>
+                <button className="link" onClick={() => scrollTo(`p${i + 1}`)}>Xem chi tiết <ChevronRight size={14}/></button>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ============ PROJECTS ============ */}
+      <section id="projects" className="section">
+        <SectionHead kicker="Projects" title="Sáu dự án học tập"
+          desc="Mỗi dự án đều có mục tiêu, quá trình, công cụ, minh chứng, phân tích và bài học rút ra." />
+        <div className="projects">
+          {PROJECTS.map((p, i) => (
+            <ProjectCard key={p.id} p={p} index={i + 1} />
+          ))}
+        </div>
+      </section>
+
+      {/* ============ EVIDENCE ============ */}
+      <section id="evidence" className="section section-alt">
+        <SectionHead kicker="Evidence gallery" title="Thư viện minh chứng"
+          desc="Tổng hợp minh chứng trực quan cho các nhiệm vụ – có thể thay ảnh placeholder bằng minh chứng thật." />
+        <div className="gallery">
+          {EVIDENCE.map((e, i) => (
+            <div key={i} className="ev-card reveal">
+              <div className="ev-img" style={{ background: e.gradient }}>
+                <ImageIcon size={36} />
+                <span>Thay bằng minh chứng thật</span>
+              </div>
+              <div className="ev-body">
+                <h4>{e.title}</h4>
+                <p>{e.desc}</p>
+                <button className="link">Xem chi tiết <ChevronRight size={14}/></button>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ============ SKILLS ============ */}
+      <section id="skills" className="section">
+        <SectionHead kicker="Skills" title="Bảng kỹ năng đạt được"
+          desc="Các năng lực số đã hình thành và mức độ vận dụng vào thực tế học tập." />
+        <div className="skills">
+          {SKILLS.map((s, i) => (
+            <div key={i} className="skill-card reveal">
+              <div className="skill-head">
+                <span className="skill-ic"><s.icon size={20}/></span>
+                <h4>{s.name}</h4>
+              </div>
+              <p className="muted">{s.desc}</p>
+              <div className="progress"><span style={{ width: `${s.level}%` }} /></div>
+              <div className="skill-foot">
+                <span className="tag">Ứng dụng: {s.use}</span>
+                <b>{s.level}%</b>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ============ CONCLUSION ============ */}
+      <section id="conclusion" className="section section-alt">
+        <SectionHead kicker="Conclusion" title="Tổng kết & tự đánh giá"
+          desc="Nhìn lại hành trình, những gì đã học và định hướng áp dụng trong tương lai." />
+        <div className="conclusion">
+          <div className="glass-card reveal">
+            <h4><Heart size={18}/> Trải nghiệm cá nhân</h4>
+            <p>
+              Thông qua quá trình xây dựng Portfolio kỹ thuật số cá nhân, em không chỉ lưu trữ các sản phẩm học tập
+              mà còn nhìn lại toàn bộ quá trình rèn luyện kỹ năng công nghệ số, tư duy phản biện và khả năng sử dụng
+              AI có trách nhiệm. Portfolio giúp em hiểu rằng trong môi trường học tập hiện đại, công nghệ không chỉ
+              là công cụ hỗ trợ mà còn là phương tiện để người học thể hiện năng lực, sự sáng tạo và thái độ học tập
+              nghiêm túc. Những kỹ năng như quản lý dữ liệu, tìm kiếm học thuật, viết prompt, làm việc nhóm trực tuyến
+              và đánh giá đạo đức AI sẽ tiếp tục có giá trị trong học tập, nghiên cứu và công việc tương lai.
+            </p>
+          </div>
+
+          <div className="two-col">
+            <div className="glass-card reveal">
+              <h4><TrendingUp size={18}/> Kiến thức & kỹ năng tâm đắc</h4>
+              <ul className="dot-list">
+                <li>Tư duy hệ thống khi tổ chức dữ liệu số cá nhân.</li>
+                <li>Chiến lược tìm kiếm học thuật bằng toán tử nâng cao.</li>
+                <li>Prompt Engineering: đặt câu hỏi tốt để nhận câu trả lời tốt.</li>
+                <li>Quản trị nhóm minh bạch bằng công cụ hợp tác trực tuyến.</li>
+                <li>Sáng tạo nội dung số kết hợp giữa AI và tư duy cá nhân.</li>
+                <li>Bộ nguyên tắc sử dụng AI có trách nhiệm.</li>
+              </ul>
+            </div>
+            <div className="glass-card reveal">
+              <h4><Lightbulb size={18}/> Khó khăn & cách khắc phục</h4>
+              <table className="cmp-table">
+                <thead><tr><th>Khó khăn</th><th>Cách khắc phục</th></tr></thead>
+                <tbody>
+                  <tr><td>Sắp xếp nội dung khoa học</td><td>Lập dàn ý & sơ đồ trước khi triển khai.</td></tr>
+                  <tr><td>Đánh giá độ tin cậy nguồn</td><td>Kiểm chứng chéo từ ít nhất 2–3 nguồn.</td></tr>
+                  <tr><td>Viết prompt rõ ràng</td><td>So sánh nhiều phiên bản, tinh chỉnh vai trò & định dạng.</td></tr>
+                  <tr><td>Cân bằng AI & tư duy cá nhân</td><td>Luôn chỉnh sửa, cá nhân hóa và chịu trách nhiệm sản phẩm.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div className="glass-card reveal">
+            <h4><Target size={18}/> Định hướng áp dụng trong tương lai</h4>
+            <div className="future-grid">
+              <div><b>Học tập</b><p>Tiếp tục dùng Portfolio để lưu trữ và phản chiếu quá trình học của bản thân.</p></div>
+              <div><b>Nghiên cứu</b><p>Ứng dụng kỹ năng tìm kiếm học thuật & đánh giá nguồn vào các môn chuyên ngành.</p></div>
+              <div><b>Công việc</b><p>Sử dụng AI như trợ lý làm việc – có kiểm chứng, có đạo đức, có trách nhiệm.</p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ============ FOOTER ============ */}
+      <footer className="footer">
+        <div className="footer-inner">
+          <div>
+            <h3 className="footer-brand">Yến Ngọc • Portfolio</h3>
+            <p>Portfolio kỹ thuật số cá nhân</p>
+          </div>
+          <div>
+            <b>Sinh viên</b>
+            <p>Dương Thị Yến Ngọc – MSV 25051270</p>
+            <p>Lớp QH2025E KTQT 11 – Khoa Kinh tế Quốc tế</p>
+            <p>Trường ĐH Kinh tế – ĐHQGHN</p>
+          </div>
+          <div>
+            <b>Môn học</b>
+            <p>Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo</p>
+            <p>Năm học 2025–2026</p>
+            <p><Mail size={14} style={{ verticalAlign: "-2px" }}/> 25051270@vnu.edu.vn</p>
+          </div>
+        </div>
+        <p className="footer-note">
+          Portfolio được xây dựng nhằm phục vụ mục đích học tập và tự đánh giá năng lực số.
+        </p>
+      </footer>
+
+      {/* ============ BACK TO TOP ============ */}
+      {showTop && (
+        <button className="to-top" onClick={() => scrollTo("home")} aria-label="Về đầu trang">
+          <ArrowUp size={20} />
+        </button>
+      )}
     </div>
   );
 }
+
+/* ============= Sub-components ============= */
+
+function SectionHead({ kicker, title, desc }: { kicker: string; title: string; desc: string }) {
+  return (
+    <div className="sec-head reveal">
+      <span className="kicker">{kicker}</span>
+      <h2>{title}</h2>
+      <p>{desc}</p>
+    </div>
+  );
+}
+
+function ProjectCard({ p, index }: { p: Project; index: number }) {
+  return (
+    <article id={`p${index}`} className="proj reveal">
+      <header className="proj-head">
+        <div className="proj-ic"><p.icon size={22}/></div>
+        <div>
+          <span className="proj-num">Bài tập {index}</span>
+          <h3>{p.title}</h3>
+        </div>
+        <div className="proj-tags">
+          {p.tags.map((t) => <span key={t} className="tag">{t}</span>)}
+        </div>
+      </header>
+
+      <div className="proj-grid">
+        <Block icon={<Target size={16}/>} title="Mục tiêu">{p.goal}</Block>
+        <Block icon={<Wrench size={16}/>} title="Công cụ sử dụng">{p.tools}</Block>
+        <Block icon={<BookOpen size={16}/>} title="Quá trình thực hiện">
+          <ol className="ol">{p.process.map((x, i) => <li key={i}>{x}</li>)}</ol>
+        </Block>
+        <Block icon={<ImageIcon size={16}/>} title="Sản phẩm / minh chứng">
+          <div className="ph">
+            <ImageIcon size={28}/>
+            <span>{p.evidence}</span>
+          </div>
+        </Block>
+      </div>
+
+      {p.custom && <div className="proj-custom">{p.custom}</div>}
+
+      <div className="proj-grid two">
+        <Block icon={<Lightbulb size={16}/>} title="Phân tích kết quả">
+          <ul className="dot-list">{p.analysis.map((x, i) => <li key={i}>{x}</li>)}</ul>
+        </Block>
+        <Block icon={<CheckCircle2 size={16}/>} title="Bài học rút ra">
+          <ul className="dot-list">{p.lesson.map((x, i) => <li key={i}>{x}</li>)}</ul>
+        </Block>
+      </div>
+
+      <div className="progress"><span style={{ width: "100%" }}/></div>
+    </article>
+  );
+}
+
+function Block({ icon, title, children }: { icon: React.ReactNode; title: string; children: React.ReactNode }) {
+  return (
+    <div className="block">
+      <div className="block-title">{icon}<span>{title}</span></div>
+      <div className="block-body">{children}</div>
+    </div>
+  );
+}
+
+/* ============= Data ============= */
+
+const TASKS = [
+  { id: 1, title: "Quản lý tệp và thư mục", short: "Xây dựng hệ thống lưu trữ khoa học và quy tắc đặt tên nhất quán.", icon: FolderTree },
+  { id: 2, title: "Tìm kiếm và đánh giá thông tin học thuật", short: "Sử dụng toán tử tìm kiếm nâng cao và đánh giá độ tin cậy của nguồn.", icon: Search },
+  { id: 3, title: "Viết Prompt hiệu quả", short: "So sánh prompt ban đầu và prompt cải tiến để khai thác AI đúng cách.", icon: Sparkles },
+  { id: 4, title: "Hợp tác trực tuyến", short: "Quản lý dự án nhóm bằng công cụ số minh bạch và có trách nhiệm.", icon: Users },
+  { id: 5, title: "Sáng tạo nội dung với AI", short: "Quy trình sản xuất sản phẩm số kết hợp AI với biên tập cá nhân.", icon: Video },
+  { id: 6, title: "Sử dụng AI có trách nhiệm", short: "Bộ nguyên tắc cá nhân & phân tích đạo đức AI trong học thuật.", icon: ShieldCheck },
+];
+
+type Project = {
+  id: number; title: string; icon: any; tags: string[];
+  goal: string; tools: string; process: string[]; evidence: string;
+  analysis: string[]; lesson: string[]; custom?: React.ReactNode;
+};
+
+const PROJECTS: Project[] = [
+  {
+    id: 1, icon: FolderTree,
+    title: "Bài tập 1 – Thao tác cơ bản với tệp tin và thư mục",
+    tags: ["Quản lý dữ liệu", "Kỹ năng nền", "Digital citizen"],
+    goal: "Biết tạo thư mục, lưu trữ tài liệu khoa học, đặt tên tệp nhất quán và quản lý dữ liệu học tập lâu dài.",
+    tools: "File Explorer / Finder, Google Drive, OneDrive.",
+    process: [
+      "Tạo thư mục chính cho môn học Nhập môn CNS & AI.",
+      "Chia thư mục con: Bài tập, Tài liệu tham khảo, Hình ảnh minh chứng, Sản phẩm cuối kỳ.",
+      "Đặt tên file theo quy tắc: STT_TenBaiTap_NgayThucHien_PhienBan.",
+      "Sao lưu định kỳ lên Google Drive để tránh mất mát dữ liệu.",
+    ],
+    evidence: "Ảnh chụp màn hình cấu trúc thư mục & quy tắc đặt tên.",
+    custom: (
+      <div className="glass-card soft">
+        <h5>Ví dụ quy tắc đặt tên sáng tạo</h5>
+        <code className="code">NMCNS_Bai01_QuanLyTep_2026_v1.pdf</code>
+        <code className="code">MonHoc_Chuong_BaiTap_Ngay_PhienBan.docx</code>
+        <p className="muted">Giúp tìm kiếm nhanh, phân biệt phiên bản, hỗ trợ chia sẻ và tránh nhầm lẫn khi làm việc lâu dài.</p>
+      </div>
+    ),
+    analysis: [
+      "Cấu trúc thư mục phân tầng giúp dữ liệu dễ tìm, tránh thất lạc và thuận tiện khi nộp bài.",
+      "Quy tắc đặt tên giúp phân biệt phiên bản cũ – mới, hỗ trợ cộng tác lâu dài.",
+      "Việc sao lưu đám mây giảm rủi ro mất dữ liệu khi hỏng thiết bị.",
+    ],
+    lesson: [
+      "Quản lý dữ liệu khoa học là kỹ năng nền tảng của công dân số.",
+      "Một cấu trúc thư mục tốt giúp tiết kiệm thời gian và tăng hiệu quả học tập.",
+    ],
+  },
+  {
+    id: 2, icon: Search,
+    title: "Bài tập 2 – Tìm kiếm và đánh giá thông tin học thuật",
+    tags: ["Search operators", "Đánh giá nguồn", "Tư duy phản biện"],
+    goal: "Sử dụng toán tử tìm kiếm nâng cao và đánh giá độ tin cậy của nguồn thông tin học thuật.",
+    tools: "Google Search, Google Scholar, website trường đại học, kho tài liệu PDF.",
+    process: [
+      "Chọn chủ đề học thuật: “Ứng dụng AI trong giáo dục đại học”.",
+      "Áp dụng toán tử: site:, filetype:, intitle:, \"từ khóa chính xác\", OR, -, after:.",
+      "So sánh kết quả giữa Google, Google Scholar và website .edu.",
+      "Ghi chú lại nguồn tin cậy, năm công bố và hạn chế của mỗi nguồn.",
+    ],
+    evidence: "Ảnh kết quả tìm kiếm & bảng đánh giá nguồn.",
+    custom: (
+      <div className="glass-card soft">
+        <h5>Toán tử tìm kiếm đã sử dụng (7 toán tử)</h5>
+        <div className="op-list">
+          {[
+            ["site:", "site:edu.vn AI trong giáo dục"],
+            ["filetype:", "filetype:pdf ứng dụng AI đại học"],
+            ["intitle:", "intitle:\"prompt engineering\""],
+            ["\"…\"", "\"AI có trách nhiệm\""],
+            ["OR", "ChatGPT OR Gemini học tập"],
+            ["-", "AI giáo dục -quảng cáo"],
+            ["after:", "AI education after:2023"],
+          ].map(([op, ex]) => (
+            <div key={op} className="op">
+              <b>{op}</b><span>{ex}</span>
+            </div>
+          ))}
+        </div>
+
+        <h5 style={{ marginTop: 16 }}>Bảng đánh giá nguồn</h5>
+        <div className="table-wrap">
+          <table className="cmp-table">
+            <thead>
+              <tr><th>Nguồn</th><th>Tác giả / Tổ chức</th><th>Năm</th><th>Tin cậy</th><th>Lý do chọn</th><th>Hạn chế</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Google Scholar</td><td>Bài báo peer-reviewed</td><td>2024</td><td>Cao</td><td>Có bình duyệt học thuật</td><td>Khó đọc với người mới</td></tr>
+              <tr><td>UNESCO Report</td><td>UNESCO</td><td>2023</td><td>Rất cao</td><td>Tổ chức quốc tế uy tín</td><td>Góc nhìn tổng quát</td></tr>
+              <tr><td>Website .edu.vn</td><td>Trường đại học</td><td>2024</td><td>Cao</td><td>Nội dung học thuật chính thống</td><td>Số lượng bài còn ít</td></tr>
+              <tr><td>Báo điện tử phổ thông</td><td>Toà soạn</td><td>2025</td><td>Trung bình</td><td>Cập nhật nhanh, dễ đọc</td><td>Cần kiểm chứng chéo</td></tr>
+              <tr><td>Blog cá nhân</td><td>Không rõ tác giả</td><td>—</td><td>Thấp</td><td>Chỉ dùng tham khảo ý tưởng</td><td>Không có kiểm chứng</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    ),
+    analysis: [
+      "Tìm kiếm hiệu quả cần chiến lược, không chỉ nhập từ khóa.",
+      "Toán tử nâng cao thu hẹp phạm vi, tăng chất lượng kết quả.",
+      "Nguồn học thuật, báo cáo tổ chức uy tín đáng tin hơn nguồn ẩn danh.",
+    ],
+    lesson: [
+      "Luôn kiểm chứng thông tin trước khi sử dụng.",
+      "Không phụ thuộc vào một nguồn duy nhất; đối chiếu nhiều góc nhìn.",
+    ],
+  },
+  {
+    id: 3, icon: Sparkles,
+    title: "Bài tập 3 – Viết Prompt hiệu quả cho các tác vụ học tập",
+    tags: ["Prompt Engineering", "So sánh", "Tư duy hệ thống"],
+    goal: "Viết prompt rõ ràng, cụ thể để AI trả lời đúng mục tiêu học tập.",
+    tools: "ChatGPT, Gemini, Claude.",
+    process: [
+      "Viết prompt ban đầu ngắn, chung chung.",
+      "Viết prompt cải tiến: vai trò, bối cảnh, yêu cầu, định dạng, tiêu chí đánh giá.",
+      "Chạy thử nhiều lần và so sánh kết quả.",
+      "Rút ra công thức prompt cá nhân: Role – Context – Task – Format – Criteria.",
+    ],
+    evidence: "Ảnh chụp prompt ban đầu, prompt cải tiến và kết quả AI trả về.",
+    custom: (
+      <div className="glass-card soft">
+        <div className="two-col">
+          <div className="prompt-box">
+            <span className="prompt-tag warn">Prompt ban đầu</span>
+            <p>“Viết cho tôi bài về AI trong giáo dục.”</p>
+          </div>
+          <div className="prompt-box">
+            <span className="prompt-tag good">Prompt cải tiến</span>
+            <p>
+              “Hãy đóng vai một giảng viên đại học ngành Kinh tế. Viết bài phân tích 500 từ về
+              <b> ứng dụng AI trong giáo dục đại học tại Việt Nam</b>, dành cho sinh viên năm nhất.
+              Trình bày theo cấu trúc: mở bài – 3 luận điểm có ví dụ thực tế – kết luận.
+              Ngôn ngữ học thuật, có ít nhất 2 dẫn chứng và 1 phản biện.”
+            </p>
+          </div>
+        </div>
+
+        <h5 style={{ marginTop: 16 }}>Bảng so sánh</h5>
+        <div className="table-wrap">
+          <table className="cmp-table">
+            <thead><tr><th>Tiêu chí</th><th>Prompt ban đầu</th><th>Prompt cải tiến</th><th>Nhận xét</th></tr></thead>
+            <tbody>
+              <tr><td>Độ rõ ràng</td><td>Mơ hồ</td><td>Rõ vai trò & mục tiêu</td><td>Cải tiến hơn hẳn</td></tr>
+              <tr><td>Vai trò</td><td>Không có</td><td>Giảng viên đại học</td><td>Kết quả có chiều sâu học thuật</td></tr>
+              <tr><td>Bối cảnh</td><td>Thiếu</td><td>Giáo dục ĐH Việt Nam</td><td>Nội dung sát thực tế hơn</td></tr>
+              <tr><td>Định dạng đầu ra</td><td>Không quy định</td><td>Mở – luận điểm – kết</td><td>Dễ đọc, dễ đánh giá</td></tr>
+              <tr><td>Mức chính xác</td><td>Chung chung</td><td>Có dẫn chứng, phản biện</td><td>Tăng tính học thuật</td></tr>
+              <tr><td>Khả năng kiểm soát</td><td>Thấp</td><td>Cao</td><td>Dễ chỉnh sửa lặp lại</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    ),
+    analysis: [
+      "Prompt cải tiến giúp AI hiểu rõ vai trò, phạm vi và cách trình bày.",
+      "AI phản hồi dựa trên ngữ cảnh & độ cụ thể của yêu cầu – càng rõ càng đúng.",
+      "Prompt Engineering biến AI thành trợ lý tư duy, không phải công cụ làm thay.",
+    ],
+    lesson: [
+      "Muốn AI trả lời tốt, phải đặt câu hỏi tốt.",
+      "Prompt hiệu quả cần: vai trò – bối cảnh – nhiệm vụ – tiêu chí – định dạng.",
+    ],
+  },
+  {
+    id: 4, icon: Users,
+    title: "Bài tập 4 – Sử dụng công cụ hợp tác trực tuyến cho dự án nhóm",
+    tags: ["Teamwork", "Project management", "Trách nhiệm"],
+    goal: "Lập kế hoạch, phân công công việc và theo dõi tiến độ bằng công cụ trực tuyến.",
+    tools: "Trello, Notion, Google Sheets, Microsoft Planner.",
+    process: [
+      "Khởi tạo bảng Kanban với 4 cột: Chưa làm – Đang làm – Hoàn thành – Cần chỉnh sửa.",
+      "Phân công theo thế mạnh: nội dung, thiết kế, tổng hợp, thuyết trình.",
+      "Đặt hạn hoàn thành & nhắc lịch tự động.",
+      "Họp checkpoint hàng tuần trên Google Meet; cập nhật trạng thái trực tiếp.",
+    ],
+    evidence: "Ảnh chụp bảng công việc nhóm & lịch sử cập nhật trạng thái.",
+    custom: (
+      <div className="glass-card soft">
+        <h5>Bảng phân công công việc (mẫu)</h5>
+        <div className="table-wrap">
+          <table className="cmp-table">
+            <thead><tr><th>Thành viên</th><th>Nhiệm vụ</th><th>Hạn</th><th>Trạng thái</th><th>Ghi chú</th></tr></thead>
+            <tbody>
+              <tr><td>Yến Ngọc</td><td>Tổng hợp nội dung & thiết kế Portfolio</td><td>15/12</td><td><span className="badge done">Hoàn thành</span></td><td>Đã kiểm tra chính tả</td></tr>
+              <tr><td>Thành viên B</td><td>Thu thập minh chứng & ảnh</td><td>12/12</td><td><span className="badge doing">Đang làm</span></td><td>Còn 2 ảnh</td></tr>
+              <tr><td>Thành viên C</td><td>Kiểm tra nội dung & phản biện</td><td>16/12</td><td><span className="badge todo">Chưa làm</span></td><td>Chờ bản cuối</td></tr>
+              <tr><td>Thành viên D</td><td>Thuyết trình & Q&A</td><td>18/12</td><td><span className="badge review">Cần chỉnh sửa</span></td><td>Bổ sung slide 5</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    ),
+    analysis: [
+      "Công cụ trực tuyến giúp nhóm làm việc minh bạch, theo dõi tiến độ dễ dàng.",
+      "Mỗi thành viên biết rõ nhiệm vụ của mình, tránh trùng lặp hoặc bỏ sót.",
+      "Trạng thái công việc giúp phát hiện vấn đề sớm và điều chỉnh kịp thời.",
+    ],
+    lesson: [
+      "Làm việc nhóm hiệu quả cần kế hoạch rõ ràng và công cụ hỗ trợ phù hợp.",
+      "Công cụ số nâng cao trách nhiệm cá nhân và khả năng phối hợp tập thể.",
+    ],
+  },
+  {
+    id: 5, icon: Video,
+    title: "Bài tập 5 – Sử dụng AI tạo sinh để hỗ trợ sáng tạo nội dung",
+    tags: ["AI content", "Video / Infographic", "Human-in-the-loop"],
+    goal: "Sử dụng AI tạo sinh để tạo sản phẩm số phục vụ học tập, có biên tập cá nhân.",
+    tools: "ChatGPT, Gemini, Canva, CapCut, DALL·E, ElevenLabs.",
+    process: [
+      "Lên ý tưởng chủ đề: “AI có trách nhiệm trong học tập”.",
+      "Dùng ChatGPT viết kịch bản 60 giây.",
+      "Dùng DALL·E / Canva tạo hình ảnh minh họa.",
+      "Dùng ElevenLabs tạo giọng đọc; CapCut ghép video ngắn.",
+      "Biên tập lại: chỉnh lời thoại, kiểm tra thông tin, thêm nguồn.",
+      "Xuất bản sản phẩm cuối cùng có ghi chú “Có sử dụng AI hỗ trợ”.",
+    ],
+    evidence: "Video ngắn < 5 phút / infographic / poster sản phẩm.",
+    custom: (
+      <div className="glass-card soft">
+        <h5>Vai trò AI vs. con người trong quy trình</h5>
+        <div className="table-wrap">
+          <table className="cmp-table">
+            <thead><tr><th>Bước</th><th>AI đảm nhiệm</th><th>Con người đảm nhiệm</th></tr></thead>
+            <tbody>
+              <tr><td>Ý tưởng</td><td>Gợi ý hướng triển khai</td><td>Chọn góc nhìn, thông điệp</td></tr>
+              <tr><td>Kịch bản</td><td>Viết bản nháp</td><td>Chỉnh giọng văn, kiểm tra dữ kiện</td></tr>
+              <tr><td>Hình ảnh</td><td>Sinh ảnh minh họa</td><td>Chọn lọc, chỉnh sửa bố cục</td></tr>
+              <tr><td>Âm thanh</td><td>Đọc giọng nhân tạo</td><td>Điều chỉnh nhịp, cảm xúc</td></tr>
+              <tr><td>Hậu kỳ</td><td>Gợi ý hiệu ứng</td><td>Quyết định cuối cùng & xuất bản</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    ),
+    analysis: [
+      "AI giúp tăng tốc quá trình lên ý tưởng và sản xuất nội dung.",
+      "Người học vẫn phải kiểm duyệt, chỉnh sửa và đảm bảo tính chính xác.",
+      "Sản phẩm tốt là sự kết hợp giữa năng lực con người và công cụ AI.",
+    ],
+    lesson: [
+      "AI là công cụ hỗ trợ sáng tạo, không thay thế tư duy cá nhân.",
+      "Cần chọn lọc, biên tập và chịu trách nhiệm với nội dung mình tạo ra.",
+    ],
+  },
+  {
+    id: 6, icon: ShieldCheck,
+    title: "Bài tập 6 – Sử dụng AI có trách nhiệm trong học tập và nghiên cứu",
+    tags: ["AI ethics", "Nguyên tắc cá nhân", "Trách nhiệm số"],
+    goal: "Hiểu vấn đề đạo đức khi sử dụng AI và xây dựng bộ nguyên tắc cá nhân.",
+    tools: "Tài liệu học thuật, quy định nhà trường, khung đạo đức AI của UNESCO/OECD.",
+    process: [
+      "Tìm hiểu chính sách sử dụng AI trong môi trường học thuật.",
+      "Phân tích rủi ro: đạo văn, sai lệch, thiên kiến, quyền riêng tư, phụ thuộc AI.",
+      "Đối chiếu tình huống thực tế của bản thân khi dùng AI.",
+      "Xây dựng bộ nguyên tắc cá nhân 7 điều.",
+    ],
+    evidence: "Ảnh bộ nguyên tắc & bảng phân tích rủi ro đạo đức AI.",
+    custom: (
+      <div className="glass-card soft">
+        <h5>Bộ nguyên tắc sử dụng AI cá nhân</h5>
+        <ol className="ol num">
+          <li>Không dùng AI để gian lận hoặc làm thay toàn bộ bài tập.</li>
+          <li>Luôn kiểm chứng thông tin do AI cung cấp.</li>
+          <li>Ghi rõ khi có sử dụng AI trong quá trình học tập.</li>
+          <li>Không nhập dữ liệu cá nhân hoặc thông tin nhạy cảm vào AI.</li>
+          <li>Không sao chép nguyên văn nội dung AI khi chưa kiểm tra & chỉnh sửa.</li>
+          <li>Dùng AI để hỗ trợ tư duy, không thay thế tư duy.</li>
+          <li>Chịu trách nhiệm cuối cùng với sản phẩm học tập của bản thân.</li>
+        </ol>
+
+        <h5 style={{ marginTop: 16 }}>Phân tích rủi ro & giải pháp</h5>
+        <div className="table-wrap">
+          <table className="cmp-table">
+            <thead><tr><th>Vấn đề</th><th>Rủi ro</th><th>Giải pháp cá nhân</th></tr></thead>
+            <tbody>
+              <tr><td>Đạo văn</td><td>Copy nguyên văn AI</td><td>Viết lại bằng ngôn ngữ cá nhân</td></tr>
+              <tr><td>Sai lệch thông tin</td><td>AI “bịa” dữ kiện</td><td>Đối chiếu ≥ 2 nguồn học thuật</td></tr>
+              <tr><td>Thiên kiến thuật toán</td><td>Kết quả thiên lệch</td><td>Đưa nhiều góc nhìn, phản biện</td></tr>
+              <tr><td>Quyền riêng tư</td><td>Rò rỉ dữ liệu cá nhân</td><td>Không nhập thông tin nhạy cảm</td></tr>
+              <tr><td>Phụ thuộc AI</td><td>Mất khả năng tự học</td><td>Chỉ dùng AI ở bước gợi ý</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    ),
+    analysis: [
+      "AI mang lại nhiều cơ hội nhưng cũng tạo ra rủi ro đạo đức học thuật.",
+      "Người học cần phát triển năng lực tự đánh giá, phản biện và kiểm chứng.",
+      "Sử dụng AI có trách nhiệm giúp bảo vệ tính trung thực và sáng tạo.",
+    ],
+    lesson: [
+      "Trách nhiệm số là kỹ năng quan trọng trong thời đại AI.",
+      "Sử dụng AI đúng cách giúp người học phát triển bền vững hơn.",
+    ],
+  },
+];
+
+const EVIDENCE = [
+  { title: "Cấu trúc thư mục môn học", desc: "Ảnh chụp hệ thống thư mục & quy tắc đặt tên nhất quán.", gradient: "linear-gradient(135deg,#ffd6e7,#cfe4ff)" },
+  { title: "Kết quả tìm kiếm học thuật", desc: "Screenshot Google Scholar & bảng đánh giá nguồn.", gradient: "linear-gradient(135deg,#cfe4ff,#e7dcff)" },
+  { title: "So sánh Prompt", desc: "Prompt ban đầu, prompt cải tiến và phản hồi của AI.", gradient: "linear-gradient(135deg,#ffe5d0,#ffd6e7)" },
+  { title: "Bảng quản lý công việc nhóm", desc: "Ảnh Trello/Notion – phân công & tiến độ nhóm.", gradient: "linear-gradient(135deg,#d6f5e6,#cfe4ff)" },
+  { title: "Sản phẩm AI sáng tạo", desc: "Video / infographic / poster do em biên tập.", gradient: "linear-gradient(135deg,#e7dcff,#ffd6e7)" },
+  { title: "Bộ nguyên tắc AI có trách nhiệm", desc: "Poster 7 nguyên tắc sử dụng AI cá nhân.", gradient: "linear-gradient(135deg,#cfe4ff,#d6f5e6)" },
+];
+
+const SKILLS = [
+  { name: "Quản lý tệp & dữ liệu số", desc: "Tổ chức thư mục, đặt tên file, sao lưu đám mây.", level: 92, use: "Học tập, cộng tác nhóm", icon: FolderTree },
+  { name: "Tìm kiếm thông tin học thuật", desc: "Toán tử nâng cao, Google Scholar, cơ sở dữ liệu.", level: 88, use: "Nghiên cứu, viết luận", icon: Search },
+  { name: "Đánh giá độ tin cậy của nguồn", desc: "Phân tích tác giả, năm, tổ chức, kiểm chứng chéo.", level: 85, use: "Phản biện thông tin", icon: ShieldCheck },
+  { name: "Viết prompt hiệu quả", desc: "Role – Context – Task – Format – Criteria.", level: 90, use: "Học tập với AI", icon: Sparkles },
+  { name: "Làm việc nhóm trực tuyến", desc: "Kanban, phân công, theo dõi tiến độ nhóm.", level: 87, use: "Dự án môn học", icon: Users },
+  { name: "Sáng tạo nội dung số bằng AI", desc: "Kịch bản, ảnh, giọng đọc, video ngắn.", level: 84, use: "Truyền thông học tập", icon: Video },
+  { name: "Sử dụng AI có trách nhiệm", desc: "Đạo đức AI, kiểm chứng, ghi chú AI.", level: 93, use: "Mọi hoạt động học tập", icon: ShieldCheck },
+  { name: "Tự đánh giá & cải thiện", desc: "Phản chiếu, đặt mục tiêu, cải tiến liên tục.", level: 89, use: "Phát triển bản thân", icon: TrendingUp },
+];
+
+/* ============= CSS ============= */
+const css = `
+:root{
+  --pink-50:#fff5f9; --pink-100:#ffe4ef; --pink-200:#ffd0e3; --pink-300:#ffb4d1; --pink-500:#ff7fb1;
+  --blue-50:#f2f8ff; --blue-100:#e2eeff; --blue-200:#cfe0ff; --blue-300:#a9c6ff; --blue-500:#5b8def; --blue-700:#2f5fd1;
+  --ink-900:#1b2340; --ink-700:#3a4468; --ink-500:#6b7492; --ink-300:#a7adc3;
+  --bg:#fbf8fd; --card:#ffffffcc; --border:#eadff1;
+  --shadow-sm:0 4px 16px -8px rgba(91,141,239,.25);
+  --shadow-md:0 20px 40px -20px rgba(91,141,239,.35);
+  --grad-hero: radial-gradient(1200px 600px at 10% 0%, #ffe4ef 0%, transparent 60%),
+               radial-gradient(1000px 600px at 90% 10%, #e2eeff 0%, transparent 60%),
+               linear-gradient(180deg,#fbf8fd,#fff);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+.portfolio-root{
+  font-family:'Be Vietnam Pro','Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  color:var(--ink-900); background:var(--bg); line-height:1.65;
+}
+img{max-width:100%}
+
+/* Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap');
+
+h1,h2,h3,h4,h5{font-family:'Playfair Display','Be Vietnam Pro',serif; color:var(--ink-900); margin:0}
+p{margin:0; color:var(--ink-700)}
+.muted{color:var(--ink-500); font-size:.92rem}
+
+/* ---- Nav ---- */
+.nav{position:sticky; top:0; z-index:50; backdrop-filter:blur(14px); background:rgba(255,255,255,.75); border-bottom:1px solid var(--border)}
+.nav-inner{max-width:1200px; margin:0 auto; padding:14px 22px; display:flex; align-items:center; justify-content:space-between; gap:16px}
+.nav-brand{display:flex; align-items:center; gap:10px; font-weight:700; background:none; border:0; cursor:pointer; color:var(--ink-900); font-size:1rem}
+.brand-dot{width:12px; height:12px; border-radius:50%; background:linear-gradient(135deg,var(--pink-500),var(--blue-500)); box-shadow:0 0 0 4px #fff, 0 0 0 5px var(--pink-200)}
+.nav-links{display:flex; gap:6px; flex-wrap:wrap}
+.nav-links button{background:none; border:0; padding:8px 12px; border-radius:999px; cursor:pointer; color:var(--ink-700); font-weight:500; transition:.25s}
+.nav-links button:hover{background:var(--pink-100); color:var(--ink-900)}
+.nav-toggle{display:none; background:none; border:1px solid var(--border); border-radius:10px; padding:8px; cursor:pointer}
+.nav-mobile{display:none; flex-direction:column; padding:10px 22px 16px; gap:6px; background:#fff; border-bottom:1px solid var(--border)}
+.nav-mobile button{background:none; border:0; text-align:left; padding:10px 12px; border-radius:10px; cursor:pointer; color:var(--ink-700)}
+.nav-mobile button:hover{background:var(--blue-100)}
+
+/* ---- Hero ---- */
+.hero{position:relative; overflow:hidden; padding:70px 22px 90px; background:var(--grad-hero)}
+.hero-inner{max-width:1200px; margin:0 auto; display:grid; grid-template-columns:1.2fr .9fr; gap:48px; align-items:center; position:relative; z-index:1}
+.hero-blob{position:absolute; border-radius:50%; filter:blur(60px); opacity:.55; pointer-events:none}
+.blob-1{width:340px; height:340px; background:var(--pink-200); top:-60px; left:-60px}
+.blob-2{width:420px; height:420px; background:var(--blue-200); bottom:-120px; right:-80px}
+.blob-3{width:260px; height:260px; background:#e7dcff; top:40%; right:20%}
+.chip{display:inline-block; padding:6px 14px; border-radius:999px; background:#fff; border:1px solid var(--border); color:var(--blue-700); font-size:.82rem; font-weight:600; margin-bottom:18px; box-shadow:var(--shadow-sm)}
+.hero h1{font-size:clamp(2.2rem,4.6vw,3.6rem); line-height:1.15; letter-spacing:-.5px}
+.hero-sub{margin-top:14px; font-size:1.15rem; color:var(--ink-700)}
+.hero-desc{margin-top:14px; color:var(--ink-500); max-width:560px}
+.hero-cta{display:flex; flex-wrap:wrap; gap:10px; margin-top:26px}
+.btn{display:inline-flex; align-items:center; gap:6px; padding:11px 18px; border-radius:999px; font-weight:600; cursor:pointer; border:1px solid transparent; transition:.25s; font-size:.94rem}
+.btn-primary{background:linear-gradient(135deg,var(--pink-500),var(--blue-500)); color:#fff; box-shadow:var(--shadow-sm)}
+.btn-primary:hover{transform:translateY(-2px); box-shadow:var(--shadow-md)}
+.btn-ghost{background:#fff; border-color:var(--border); color:var(--ink-700)}
+.btn-ghost:hover{background:var(--pink-50); border-color:var(--pink-200); color:var(--ink-900)}
+
+.hero-card{background:#fff; border:1px solid var(--border); border-radius:28px; padding:28px; box-shadow:var(--shadow-md); text-align:center; position:relative}
+.avatar-wrap{display:inline-block; position:relative; margin-bottom:14px}
+.avatar{width:110px; height:110px; border-radius:50%; background:linear-gradient(135deg,var(--pink-200),var(--blue-200)); display:flex; align-items:center; justify-content:center; font-family:'Playfair Display',serif; font-size:2.4rem; color:var(--ink-900); font-weight:700}
+.avatar-ring{position:absolute; inset:-8px; border-radius:50%; border:2px dashed var(--pink-300); animation:spin 22s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero-tags{display:flex; flex-wrap:wrap; gap:6px; justify-content:center; margin:14px 0 18px}
+.hero-tags span{display:inline-flex; align-items:center; gap:5px; padding:5px 10px; border-radius:999px; background:var(--blue-50); color:var(--blue-700); font-size:.78rem; border:1px solid var(--blue-100)}
+.hero-stats{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:8px}
+.hero-stats>div{background:var(--pink-50); border:1px solid var(--pink-100); border-radius:16px; padding:12px 6px}
+.hero-stats b{display:block; font-size:1.4rem; color:var(--ink-900); font-family:'Playfair Display',serif}
+.hero-stats span{font-size:.75rem; color:var(--ink-500)}
+
+/* ---- Section ---- */
+.section{padding:90px 22px}
+.section-alt{background:linear-gradient(180deg,#fdf5fa,#f4f8ff)}
+.sec-head{max-width:760px; margin:0 auto 50px; text-align:center}
+.kicker{display:inline-block; padding:5px 12px; border-radius:999px; background:var(--blue-100); color:var(--blue-700); font-size:.78rem; font-weight:700; letter-spacing:.4px; text-transform:uppercase}
+.sec-head h2{font-size:clamp(1.8rem,3vw,2.6rem); margin:12px 0 10px}
+.sec-head p{color:var(--ink-500)}
+
+/* ---- Reveal ---- */
+.reveal{opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease}
+.reveal.is-visible{opacity:1; transform:none}
+
+/* ---- About ---- */
+.about-grid{max-width:1100px; margin:0 auto; display:grid; grid-template-columns:.85fr 1.15fr; gap:28px}
+.about-card{background:#fff; border:1px solid var(--border); border-radius:24px; padding:28px; text-align:center; box-shadow:var(--shadow-sm)}
+.about-avatar{width:96px; height:96px; margin:0 auto 14px; border-radius:50%; background:linear-gradient(135deg,var(--pink-200),var(--blue-200)); display:flex; align-items:center; justify-content:center; font-family:'Playfair Display'; font-size:2rem; font-weight:700}
+.about-info{list-style:none; padding:0; margin:16px 0 0; display:grid; gap:10px; text-align:left}
+.about-info li{display:flex; gap:8px; align-items:center; color:var(--ink-700); font-size:.95rem}
+.about-info svg{color:var(--blue-500); flex-shrink:0}
+.about-right{display:grid; gap:20px}
+.glass-card{background:#fff; border:1px solid var(--border); border-radius:22px; padding:24px; box-shadow:var(--shadow-sm)}
+.glass-card.soft{background:linear-gradient(180deg,#fff,#fef5fa); margin:14px 0}
+.glass-card h4{display:flex; align-items:center; gap:8px; margin-bottom:14px; font-size:1.15rem}
+.glass-card h4 svg{color:var(--pink-500)}
+.glass-card h5{margin:0 0 10px; font-size:1rem; color:var(--ink-900)}
+.interest-list{display:grid; grid-template-columns:repeat(2,1fr); gap:10px}
+.interest{display:flex; align-items:center; gap:10px; padding:10px 12px; border-radius:14px; background:var(--pink-50); border:1px solid var(--pink-100); font-size:.9rem}
+.interest-ic{width:32px; height:32px; border-radius:10px; background:#fff; display:flex; align-items:center; justify-content:center; color:var(--pink-500)}
+.goal-list{list-style:none; padding:0; margin:0; display:grid; gap:10px}
+.goal-list li{display:flex; gap:8px; align-items:flex-start; color:var(--ink-700); font-size:.94rem}
+.goal-list svg{color:var(--blue-500); flex-shrink:0; margin-top:4px}
+
+/* ---- Timeline ---- */
+.timeline{max-width:1000px; margin:0 auto; position:relative; padding:20px 0}
+.timeline::before{content:""; position:absolute; left:50%; top:0; bottom:0; width:3px; background:linear-gradient(180deg,var(--pink-200),var(--blue-200)); transform:translateX(-50%); border-radius:3px}
+.tl-item{position:relative; width:50%; padding:12px 40px; display:flex}
+.tl-item.right{margin-left:50%; justify-content:flex-start}
+.tl-item.left{justify-content:flex-end}
+.tl-dot{position:absolute; top:26px; width:44px; height:44px; border-radius:50%; background:#fff; border:3px solid var(--pink-300); display:flex; align-items:center; justify-content:center; color:var(--pink-500); box-shadow:var(--shadow-sm)}
+.tl-item.left .tl-dot{right:-22px}
+.tl-item.right .tl-dot{left:-22px}
+.tl-card{background:#fff; border:1px solid var(--border); border-radius:20px; padding:22px; max-width:420px; box-shadow:var(--shadow-sm); transition:.3s}
+.tl-card:hover{transform:translateY(-4px); box-shadow:var(--shadow-md); border-color:var(--pink-200)}
+.tl-num{display:inline-block; padding:3px 10px; border-radius:999px; background:var(--blue-100); color:var(--blue-700); font-size:.72rem; font-weight:700; letter-spacing:.4px; text-transform:uppercase}
+.tl-card h4{margin:8px 0; font-size:1.1rem}
+.tl-card p{font-size:.9rem; color:var(--ink-500)}
+.progress{height:8px; border-radius:999px; background:var(--pink-50); overflow:hidden; margin-top:12px; border:1px solid var(--pink-100)}
+.progress span{display:block; height:100%; background:linear-gradient(90deg,var(--pink-300),var(--blue-300)); border-radius:999px; transition:width 1s ease}
+.link{background:none; border:0; color:var(--blue-700); font-weight:600; margin-top:10px; cursor:pointer; display:inline-flex; align-items:center; gap:4px; padding:0}
+.link:hover{color:var(--pink-500)}
+
+/* ---- Projects ---- */
+.projects{max-width:1100px; margin:0 auto; display:grid; gap:36px}
+.proj{background:#fff; border:1px solid var(--border); border-radius:28px; padding:32px; box-shadow:var(--shadow-sm); scroll-margin-top:90px}
+.proj-head{display:flex; gap:16px; align-items:flex-start; flex-wrap:wrap; margin-bottom:20px}
+.proj-ic{width:52px; height:52px; border-radius:16px; background:linear-gradient(135deg,var(--pink-100),var(--blue-100)); display:flex; align-items:center; justify-content:center; color:var(--pink-500); flex-shrink:0}
+.proj-num{display:inline-block; padding:3px 10px; border-radius:999px; background:var(--pink-100); color:var(--pink-500); font-size:.72rem; font-weight:700; text-transform:uppercase; letter-spacing:.4px}
+.proj-head h3{margin:6px 0; font-size:1.3rem}
+.proj-tags{display:flex; flex-wrap:wrap; gap:6px; margin-left:auto}
+.tag{display:inline-block; padding:4px 10px; border-radius:999px; background:var(--blue-50); color:var(--blue-700); font-size:.75rem; border:1px solid var(--blue-100)}
+.proj-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:18px}
+.proj-grid.two{margin-top:18px}
+.block{background:var(--pink-50); border:1px solid var(--pink-100); border-radius:18px; padding:18px}
+.block-title{display:flex; align-items:center; gap:8px; font-weight:700; color:var(--ink-900); margin-bottom:8px; font-size:.95rem}
+.block-title svg{color:var(--pink-500)}
+.block-body{color:var(--ink-700); font-size:.94rem}
+.ol{padding-left:20px; margin:0; display:grid; gap:6px}
+.ol.num{list-style:decimal}
+.dot-list{list-style:none; padding:0; margin:0; display:grid; gap:8px}
+.dot-list li{padding-left:18px; position:relative; color:var(--ink-700); font-size:.94rem}
+.dot-list li::before{content:""; position:absolute; left:0; top:9px; width:8px; height:8px; border-radius:50%; background:linear-gradient(135deg,var(--pink-500),var(--blue-500))}
+.ph{border:2px dashed var(--pink-200); border-radius:14px; padding:22px; text-align:center; color:var(--pink-500); display:flex; flex-direction:column; align-items:center; gap:8px; background:#fff}
+.ph span{color:var(--ink-500); font-size:.85rem}
+.proj-custom{margin-top:6px}
+.code{display:block; font-family:ui-monospace,'JetBrains Mono',monospace; background:#fff; border:1px solid var(--border); border-radius:10px; padding:8px 12px; color:var(--blue-700); font-size:.85rem; margin:4px 0}
+.op-list{display:grid; grid-template-columns:repeat(2,1fr); gap:8px}
+.op{background:#fff; border:1px solid var(--border); border-radius:12px; padding:8px 12px; font-size:.85rem; display:flex; gap:8px; align-items:baseline}
+.op b{color:var(--pink-500); font-family:ui-monospace,monospace}
+.op span{color:var(--ink-500); font-family:ui-monospace,monospace; font-size:.8rem}
+.table-wrap{overflow-x:auto; border-radius:12px; border:1px solid var(--border); background:#fff}
+.cmp-table{width:100%; border-collapse:collapse; font-size:.88rem}
+.cmp-table th,.cmp-table td{padding:10px 12px; text-align:left; border-bottom:1px solid var(--border); vertical-align:top}
+.cmp-table th{background:var(--pink-50); color:var(--ink-900); font-weight:700; font-size:.82rem; text-transform:uppercase; letter-spacing:.3px}
+.cmp-table tr:last-child td{border-bottom:0}
+.cmp-table tr:hover td{background:var(--blue-50)}
+.two-col{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+.prompt-box{background:#fff; border:1px solid var(--border); border-radius:14px; padding:16px}
+.prompt-tag{display:inline-block; padding:3px 10px; border-radius:999px; font-size:.72rem; font-weight:700; margin-bottom:8px; text-transform:uppercase; letter-spacing:.4px}
+.prompt-tag.warn{background:#fff0e0; color:#c96b1a}
+.prompt-tag.good{background:#e2f5e6; color:#1f7a3e}
+.badge{display:inline-block; padding:3px 10px; border-radius:999px; font-size:.72rem; font-weight:700}
+.badge.done{background:#e2f5e6; color:#1f7a3e}
+.badge.doing{background:#e2eeff; color:var(--blue-700)}
+.badge.todo{background:#f1eaf5; color:#7a5aa2}
+.badge.review{background:#fff0e0; color:#c96b1a}
+
+/* ---- Gallery ---- */
+.gallery{max-width:1200px; margin:0 auto; display:grid; grid-template-columns:repeat(3,1fr); gap:22px}
+.ev-card{background:#fff; border:1px solid var(--border); border-radius:22px; overflow:hidden; box-shadow:var(--shadow-sm); transition:.3s}
+.ev-card:hover{transform:translateY(-6px); box-shadow:var(--shadow-md)}
+.ev-img{height:180px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; color:#fff; text-shadow:0 1px 2px rgba(0,0,0,.15)}
+.ev-img span{font-size:.82rem}
+.ev-body{padding:20px}
+.ev-body h4{font-size:1.05rem; margin-bottom:6px}
+.ev-body p{font-size:.9rem; color:var(--ink-500); margin-bottom:10px}
+
+/* ---- Skills ---- */
+.skills{max-width:1200px; margin:0 auto; display:grid; grid-template-columns:repeat(2,1fr); gap:20px}
+.skill-card{background:#fff; border:1px solid var(--border); border-radius:20px; padding:22px; box-shadow:var(--shadow-sm); transition:.3s}
+.skill-card:hover{transform:translateY(-4px); border-color:var(--pink-200)}
+.skill-head{display:flex; align-items:center; gap:12px; margin-bottom:8px}
+.skill-ic{width:42px; height:42px; border-radius:12px; background:linear-gradient(135deg,var(--pink-100),var(--blue-100)); display:flex; align-items:center; justify-content:center; color:var(--blue-700)}
+.skill-head h4{font-size:1.05rem}
+.skill-foot{display:flex; justify-content:space-between; align-items:center; margin-top:10px; font-size:.85rem; color:var(--ink-500)}
+.skill-foot b{color:var(--blue-700); font-family:'Playfair Display'; font-size:1.05rem}
+
+/* ---- Conclusion ---- */
+.conclusion{max-width:1100px; margin:0 auto; display:grid; gap:22px}
+.future-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:10px}
+.future-grid>div{background:var(--blue-50); border:1px solid var(--blue-100); border-radius:14px; padding:14px}
+.future-grid b{color:var(--blue-700); display:block; margin-bottom:4px}
+.future-grid p{font-size:.9rem; color:var(--ink-700)}
+
+/* ---- Footer ---- */
+.footer{background:linear-gradient(135deg,#2a2f52,#3f2e5c); color:#f0e8f5; padding:60px 22px 30px; margin-top:40px}
+.footer-inner{max-width:1100px; margin:0 auto; display:grid; grid-template-columns:1.2fr 1fr 1fr; gap:32px}
+.footer-brand{color:#fff; font-family:'Playfair Display'; font-size:1.4rem; margin-bottom:6px}
+.footer p{color:#c9bfd8; font-size:.9rem; margin:4px 0}
+.footer b{color:#fff; display:block; margin-bottom:6px}
+.footer-note{max-width:1100px; margin:26px auto 0; padding-top:20px; border-top:1px solid rgba(255,255,255,.12); text-align:center; color:#b6a9c7; font-size:.85rem}
+
+/* ---- Back to top ---- */
+.to-top{position:fixed; right:22px; bottom:22px; width:48px; height:48px; border-radius:50%; border:0; cursor:pointer; background:linear-gradient(135deg,var(--pink-500),var(--blue-500)); color:#fff; box-shadow:var(--shadow-md); display:flex; align-items:center; justify-content:center; z-index:60; transition:.3s}
+.to-top:hover{transform:translateY(-4px)}
+
+/* ---- Responsive ---- */
+@media (max-width: 960px){
+  .nav-links{display:none}
+  .nav-toggle{display:inline-flex}
+  .nav-mobile{display:flex}
+  .hero-inner{grid-template-columns:1fr; gap:32px}
+  .about-grid{grid-template-columns:1fr}
+  .timeline::before{left:20px}
+  .tl-item{width:100%; padding-left:56px; padding-right:0; justify-content:flex-start !important; margin-left:0 !important}
+  .tl-item .tl-dot{left:-2px !important; right:auto !important}
+  .proj-grid{grid-template-columns:1fr}
+  .gallery{grid-template-columns:repeat(2,1fr)}
+  .skills{grid-template-columns:1fr}
+  .two-col{grid-template-columns:1fr}
+  .future-grid{grid-template-columns:1fr}
+  .op-list{grid-template-columns:1fr}
+  .footer-inner{grid-template-columns:1fr}
+}
+@media (max-width: 560px){
+  .section{padding:60px 18px}
+  .hero{padding:50px 18px 70px}
+  .gallery{grid-template-columns:1fr}
+  .proj-tags{margin-left:0}
+  .interest-list{grid-template-columns:1fr}
+}
+`;
