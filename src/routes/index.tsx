@@ -875,6 +875,9 @@ p{margin:0; color:var(--ink-700)}
 .about-info{list-style:none; padding:0; margin:16px 0 0; display:grid; gap:10px; text-align:left}
 .about-info li{display:flex; gap:8px; align-items:center; color:var(--ink-700); font-size:.95rem}
 .about-info svg{color:var(--blue-500); flex-shrink:0}
+.about-goal{margin-top:18px; padding:14px 16px; border-radius:16px; background:linear-gradient(135deg,#fff0f6,#eaf2ff); border:1px solid var(--border); text-align:left}
+.about-goal h4{display:flex; align-items:center; gap:6px; margin:0 0 6px; font-size:.95rem; color:var(--pink-600)}
+.about-goal p{margin:0; font-size:.9rem; color:var(--ink-700); line-height:1.55}
 .about-right{display:grid; gap:20px}
 .glass-card{background:#fff; border:1px solid var(--border); border-radius:22px; padding:24px; box-shadow:var(--shadow-sm)}
 .glass-card.soft{background:linear-gradient(180deg,#fff,#fef5fa); margin:14px 0}
