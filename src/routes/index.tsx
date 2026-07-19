@@ -480,213 +480,289 @@ const PROJECTS: Project[] = [
         <code className="code">NMCNS_Bai01_QuanLyTep_2026_v1.pdf</code>
         <code className="code">MonHoc_Chuong_BaiTap_Ngay_PhienBan.docx</code>
         <p className="muted">Giúp tìm kiếm nhanh, phân biệt phiên bản, hỗ trợ chia sẻ và tránh nhầm lẫn khi làm việc lâu dài.</p>
+
+        <h5 style={{ marginTop: 16 }}>Điểm nhấn báo cáo Bài 1</h5>
+        <ol className="ol num">
+          <li><b>Mở File Explorer</b>: <code className="code">Windows + E</code>, truy cập <i>This PC</i> → ổ D/E hoặc thư mục <i>Documents</i>.</li>
+          <li><b>Tạo thư mục chính</b>: chuột phải → <i>New → Folder</i>, đặt tên <code className="code">ThucHanh_DuongThiYenNgoc</code>.</li>
+          <li><b>Tạo & đổi tên tệp</b>: <i>New → Text Document</i> tạo <code className="code">GhiChu.txt</code>, sau đó Rename thành <code className="code">GhiChuQuanTrong.txt</code>.</li>
+          <li><b>Sao chép & di chuyển</b>: dùng <code className="code">Ctrl+C / Ctrl+V</code> để copy sang thư mục con <i>TaiLieu</i>; <code className="code">Ctrl+X / Ctrl+V</code> để cut – phân biệt rõ hai thao tác.</li>
+          <li><b>Xóa – Xóa vĩnh viễn – Khôi phục</b>: <i>Delete</i> đưa vào Recycle Bin; <code className="code">Shift + Delete</code> xóa vĩnh viễn; <i>Restore</i> từ Recycle Bin khi cần lấy lại.</li>
+          <li><b>Tổ chức phân tầng</b>: thư mục con <i>TaiLieu</i>, phân loại theo bài tập, hình minh chứng, sản phẩm cuối kỳ.</li>
+        </ol>
       </div>
     ),
     analysis: [
-      "Cấu trúc thư mục phân tầng giúp dữ liệu dễ tìm, tránh thất lạc và thuận tiện khi nộp bài.",
-      "Quy tắc đặt tên giúp phân biệt phiên bản cũ – mới, hỗ trợ cộng tác lâu dài.",
-      "Việc sao lưu đám mây giảm rủi ro mất dữ liệu khi hỏng thiết bị.",
+      "Thao tác chuẩn với File Explorer (tạo, đổi tên, copy, cut, delete, restore) là kỹ năng gốc của công dân số.",
+      "Cấu trúc thư mục phân tầng theo môn – bài – phiên bản giúp dữ liệu dễ tìm, tránh thất lạc và thuận tiện khi nộp bài.",
+      "Quy tắc đặt tên nhất quán giúp phân biệt phiên bản cũ – mới, hỗ trợ cộng tác lâu dài.",
+      "Kết hợp lưu cục bộ với sao lưu đám mây (Google Drive) giảm rủi ro mất dữ liệu khi hỏng thiết bị.",
     ],
     lesson: [
       "Quản lý dữ liệu khoa học là kỹ năng nền tảng của công dân số.",
-      "Một cấu trúc thư mục tốt giúp tiết kiệm thời gian và tăng hiệu quả học tập.",
+      "Hiểu rõ Recycle Bin vs. Shift+Delete giúp tránh mất dữ liệu ngoài ý muốn.",
+      "Một cấu trúc thư mục tốt tiết kiệm thời gian và tăng hiệu quả học tập dài hạn.",
     ],
   },
   {
     id: 2, icon: Search,
     title: "Bài tập 2 – Tìm kiếm và đánh giá thông tin học thuật",
     tags: ["Search operators", "Đánh giá nguồn", "Tư duy phản biện"],
-    goal: "Sử dụng toán tử tìm kiếm nâng cao và đánh giá độ tin cậy của nguồn thông tin học thuật.",
-    tools: "Google Search, Google Scholar, website trường đại học, kho tài liệu PDF.",
+    goal: "Sử dụng toán tử tìm kiếm nâng cao và khung CRAAP để đánh giá độ tin cậy nguồn học thuật.",
+    tools: "Google Scholar, Scopus/ISI, hệ thống VNU/UEB, McKinsey, PwC, Statista, Tạp chí Ngân hàng.",
     process: [
-      "Chọn chủ đề học thuật: “Ứng dụng AI trong giáo dục đại học”.",
-      "Áp dụng toán tử: site:, filetype:, intitle:, \"từ khóa chính xác\", OR, -, after:.",
-      "So sánh kết quả giữa Google, Google Scholar và website .edu.",
-      "Ghi chú lại nguồn tin cậy, năm công bố và hạn chế của mỗi nguồn.",
+      "Chọn chủ đề liên ngành: “Tác động của AI đến hành vi người tiêu dùng trong Tài chính – Ngân hàng tại Việt Nam”.",
+      "Giới hạn phạm vi 2021–2026, ưu tiên thị trường mới nổi để tăng tính thực tiễn.",
+      "Thu thập 11 nguồn: bài báo Scopus/ISI, tạp chí UEB, sách chuyên khảo, báo cáo McKinsey/PwC, Statista.",
+      "Áp dụng khung CRAAP (Currency, Relevance, Authority, Accuracy, Purpose) để sàng lọc.",
+      "Cross-check số liệu giữa nghiên cứu định lượng và báo cáo doanh nghiệp trước khi trích dẫn.",
     ],
-    evidence: "Ảnh kết quả tìm kiếm & bảng đánh giá nguồn.",
+    evidence: "Bảng 11 nguồn tham khảo, bảng đánh giá theo CRAAP, danh mục tài liệu chuẩn học thuật.",
     custom: (
       <div className="glass-card soft">
-        <h5>Toán tử tìm kiếm đã sử dụng (7 toán tử)</h5>
+        <h5>Chủ đề nghiên cứu đã chọn</h5>
+        <p className="muted">
+          <b>“Tác động của Trí tuệ nhân tạo (AI) đến hành vi người tiêu dùng trong lĩnh vực Tài chính – Ngân hàng tại Việt Nam.”</b>
+          {" "}– chủ đề liên ngành Kinh tế × Công nghệ, phạm vi 2021–2026, thị trường Việt Nam.
+        </p>
+
+        <h5 style={{ marginTop: 16 }}>Toán tử tìm kiếm đã sử dụng</h5>
         <div className="op-list">
           {[
-            ["site:", "site:edu.vn AI trong giáo dục"],
-            ["filetype:", "filetype:pdf ứng dụng AI đại học"],
-            ["intitle:", "intitle:\"prompt engineering\""],
-            ["\"…\"", "\"AI có trách nhiệm\""],
-            ["OR", "ChatGPT OR Gemini học tập"],
-            ["-", "AI giáo dục -quảng cáo"],
-            ["after:", "AI education after:2023"],
+            ["site:", "site:edu.vn AI ngân hàng Việt Nam"],
+            ["filetype:", "filetype:pdf AI consumer banking"],
+            ["intitle:", "intitle:\"AI-driven banking\""],
+            ["\"…\"", "\"hành vi người tiêu dùng\" AI"],
+            ["OR", "ChatGPT OR Gemini fintech"],
+            ["-", "AI ngân hàng -quảng cáo"],
+            ["after:", "AI banking after:2023"],
           ].map(([op, ex]) => (
-            <div key={op} className="op">
-              <b>{op}</b><span>{ex}</span>
-            </div>
+            <div key={op} className="op"><b>{op}</b><span>{ex}</span></div>
           ))}
         </div>
 
-        <h5 style={{ marginTop: 16 }}>Bảng đánh giá nguồn</h5>
+        <h5 style={{ marginTop: 16 }}>Đánh giá nguồn theo khung CRAAP</h5>
+        <ul className="ul-bullet">
+          <li><b>Currency (Thời sự):</b> 90% tài liệu xuất bản 2023–2026; dùng số liệu Statista 2025 để đảm bảo tính cập nhật.</li>
+          <li><b>Relevance (Liên quan):</b> 11 nguồn chọn lọc bám giao thoa AI × Tài chính × Marketing, tránh loãng sang lập trình thuần túy.</li>
+          <li><b>Authority (Thẩm quyền):</b> Bài Scopus/ISI + tạp chí UEB đảm bảo giá trị khoa học; McKinsey, PwC bổ sung góc nhìn chiến lược.</li>
+          <li><b>Accuracy (Chính xác):</b> Cross-check số liệu giữa PwC và nghiên cứu của Nguyễn V. A. (2025).</li>
+          <li><b>Purpose (Mục đích):</b> Kết hợp tri thức nền học thuật + dự báo thị trường của doanh nghiệp → đa chiều.</li>
+        </ul>
+
+        <h5 style={{ marginTop: 16 }}>Bảng tổng hợp & xếp hạng nguồn</h5>
         <div className="table-wrap">
           <table className="cmp-table">
-            <thead>
-              <tr><th>Nguồn</th><th>Tác giả / Tổ chức</th><th>Năm</th><th>Tin cậy</th><th>Lý do chọn</th><th>Hạn chế</th></tr>
-            </thead>
+            <thead><tr><th>Loại nguồn</th><th>Ví dụ</th><th>Ưu điểm</th><th>Hạn chế</th></tr></thead>
             <tbody>
-              <tr><td>Google Scholar</td><td>Bài báo peer-reviewed</td><td>2024</td><td>Cao</td><td>Có bình duyệt học thuật</td><td>Khó đọc với người mới</td></tr>
-              <tr><td>UNESCO Report</td><td>UNESCO</td><td>2023</td><td>Rất cao</td><td>Tổ chức quốc tế uy tín</td><td>Góc nhìn tổng quát</td></tr>
-              <tr><td>Website .edu.vn</td><td>Trường đại học</td><td>2024</td><td>Cao</td><td>Nội dung học thuật chính thống</td><td>Số lượng bài còn ít</td></tr>
-              <tr><td>Báo điện tử phổ thông</td><td>Toà soạn</td><td>2025</td><td>Trung bình</td><td>Cập nhật nhanh, dễ đọc</td><td>Cần kiểm chứng chéo</td></tr>
-              <tr><td>Blog cá nhân</td><td>Không rõ tác giả</td><td>—</td><td>Thấp</td><td>Chỉ dùng tham khảo ý tưởng</td><td>Không có kiểm chứng</td></tr>
+              <tr><td>Học thuật (Scopus/ISI)</td><td>Journal of Economic Studies</td><td>Bình duyệt khắt khe, tin cậy tuyệt đối</td><td>Ngôn ngữ chuyên sâu khó tiếp cận</td></tr>
+              <tr><td>Sách chuyên khảo</td><td>Kotler – Marketing 5.0; Đào V. H. – Fintech</td><td>Tính hệ thống cao, kiến thức nền</td><td>Có thể chậm so với tốc độ AI</td></tr>
+              <tr><td>Báo cáo tổ chức</td><td>McKinsey 2024, PwC Vietnam 2023</td><td>Sát thực tế thị trường, dữ liệu diện rộng</td><td>Thiên về dự báo, thiếu chi tiết kỹ thuật</td></tr>
+              <tr><td>Nguồn mở uy tín</td><td>Tạp chí Ngân hàng, Statista</td><td>Cập nhật rất nhanh</td><td>Thiếu nghiên cứu thực nghiệm sâu</td></tr>
             </tbody>
           </table>
         </div>
       </div>
     ),
     analysis: [
-      "Tìm kiếm hiệu quả cần chiến lược, không chỉ nhập từ khóa.",
-      "Toán tử nâng cao thu hẹp phạm vi, tăng chất lượng kết quả.",
-      "Nguồn học thuật, báo cáo tổ chức uy tín đáng tin hơn nguồn ẩn danh.",
+      "Chủ đề liên ngành AI × Tài chính – Ngân hàng đòi hỏi kết hợp cả lý thuyết hành vi và biến số công nghệ.",
+      "Khung CRAAP giúp sàng lọc 11 nguồn từ Scopus, UEB, McKinsey, PwC, Statista một cách hệ thống.",
+      "Đối chiếu chéo giữa báo cáo doanh nghiệp và bài báo bình duyệt làm tăng độ chính xác của dữ liệu.",
+      "Trích dẫn chuẩn (Harvard) cho cả sách, tạp chí, báo cáo và tài liệu bổ sung → chuyên nghiệp học thuật.",
     ],
     lesson: [
-      "Luôn kiểm chứng thông tin trước khi sử dụng.",
-      "Không phụ thuộc vào một nguồn duy nhất; đối chiếu nhiều góc nhìn.",
+      "Nguồn tin cậy đến từ kết hợp: học thuật bình duyệt + báo cáo tổ chức uy tín + dữ liệu thống kê mới.",
+      "Chiến lược tìm kiếm quan trọng hơn số lượng từ khóa: cần phạm vi, khung đánh giá và cross-check.",
+      "Không phụ thuộc một nguồn duy nhất; luôn đối chiếu ≥ 2 nguồn để phản biện.",
     ],
   },
   {
     id: 3, icon: Sparkles,
     title: "Bài tập 3 – Viết Prompt hiệu quả cho các tác vụ học tập",
     tags: ["Prompt Engineering", "So sánh", "Tư duy hệ thống"],
-    goal: "Viết prompt rõ ràng, cụ thể để AI trả lời đúng mục tiêu học tập.",
+    goal: "Thiết kế 3 cấp prompt (Cơ bản – Cải tiến – Nâng cao) cho các tác vụ học tập điển hình.",
     tools: "ChatGPT, Gemini, Claude.",
     process: [
-      "Viết prompt ban đầu ngắn, chung chung.",
-      "Viết prompt cải tiến: vai trò, bối cảnh, yêu cầu, định dạng, tiêu chí đánh giá.",
-      "Chạy thử nhiều lần và so sánh kết quả.",
-      "Rút ra công thức prompt cá nhân: Role – Context – Task – Format – Criteria.",
+      "Chọn 3 tác vụ học tập điển hình: tóm tắt tài liệu học thuật, giải thích khái niệm phức tạp, tạo bộ câu hỏi ôn tập.",
+      "Viết Prompt Cơ bản – Cải tiến – Nâng cao cho mỗi tác vụ.",
+      "Chạy thử trên ChatGPT, ghi lại phản hồi và so sánh chất lượng.",
+      "Rút ra bộ nguyên tắc: Đủ – Thử sai – Sử dụng ví dụ; và công thức Role – Context – Task – Format – Criteria.",
     ],
-    evidence: "Ảnh chụp prompt ban đầu, prompt cải tiến và kết quả AI trả về.",
+    evidence: "Ảnh phản hồi ChatGPT cho 3 cấp prompt, bảng so sánh chất lượng.",
     custom: (
       <div className="glass-card soft">
-        <div className="two-col">
-          <div className="prompt-box">
-            <span className="prompt-tag warn">Prompt ban đầu</span>
-            <p>“Viết cho tôi bài về AI trong giáo dục.”</p>
-          </div>
-          <div className="prompt-box">
-            <span className="prompt-tag good">Prompt cải tiến</span>
-            <p>
-              “Hãy đóng vai một giảng viên đại học ngành Kinh tế. Viết bài phân tích 500 từ về
-              <b> ứng dụng AI trong giáo dục đại học tại Việt Nam</b>, dành cho sinh viên năm nhất.
-              Trình bày theo cấu trúc: mở bài – 3 luận điểm có ví dụ thực tế – kết luận.
-              Ngôn ngữ học thuật, có ít nhất 2 dẫn chứng và 1 phản biện.”
-            </p>
-          </div>
+        <h5>Ba tác vụ học tập được thử nghiệm</h5>
+        <ol className="ol num">
+          <li><b>Tóm tắt tài liệu học thuật</b> – xử lý khối lượng kiến thức lớn, nắm luận điểm chính.</li>
+          <li><b>Giải thích khái niệm phức tạp</b> (ví dụ: <i>lạm phát</i>) – chuyển định nghĩa khô khan thành ví dụ dễ hiểu.</li>
+          <li><b>Tạo bộ câu hỏi ôn tập</b> – tự kiểm tra kiến thức trước kỳ thi.</li>
+        </ol>
+
+        <h5 style={{ marginTop: 16 }}>Ba cấp prompt cho tác vụ tóm tắt</h5>
+        <div className="prompt-stack">
+          <div className="prompt-box"><span className="prompt-tag warn">Cơ bản</span><p>“Tóm tắt văn bản sau giúp tôi: [dán nội dung].”</p></div>
+          <div className="prompt-box"><span className="prompt-tag">Cải tiến</span><p>“Tóm tắt văn bản dưới đây trong ~200 chữ. Tập trung <b>phương pháp nghiên cứu</b> và <b>kết quả chính</b>. Trình bày dạng đầu dòng.”</p></div>
+          <div className="prompt-box"><span className="prompt-tag good">Nâng cao</span><p>“Bạn là chuyên gia tóm tắt tài liệu khoa học. Đọc văn bản và lập bảng gồm: 1) Mục tiêu, 2) Phương pháp, 3) Phát hiện chính, 4) Hạn chế. Sau đó nhận xét tính ứng dụng của nghiên cứu.”</p></div>
         </div>
 
-        <h5 style={{ marginTop: 16 }}>Bảng so sánh</h5>
+        <h5 style={{ marginTop: 16 }}>Bảng so sánh chất lượng 3 cấp prompt</h5>
         <div className="table-wrap">
           <table className="cmp-table">
-            <thead><tr><th>Tiêu chí</th><th>Prompt ban đầu</th><th>Prompt cải tiến</th><th>Nhận xét</th></tr></thead>
+            <thead><tr><th>Loại prompt</th><th>Độ rõ ràng</th><th>Cấu trúc câu trả lời</th><th>Mức độ hữu ích</th></tr></thead>
             <tbody>
-              <tr><td>Độ rõ ràng</td><td>Mơ hồ</td><td>Rõ vai trò & mục tiêu</td><td>Cải tiến hơn hẳn</td></tr>
-              <tr><td>Vai trò</td><td>Không có</td><td>Giảng viên đại học</td><td>Kết quả có chiều sâu học thuật</td></tr>
-              <tr><td>Bối cảnh</td><td>Thiếu</td><td>Giáo dục ĐH Việt Nam</td><td>Nội dung sát thực tế hơn</td></tr>
-              <tr><td>Định dạng đầu ra</td><td>Không quy định</td><td>Mở – luận điểm – kết</td><td>Dễ đọc, dễ đánh giá</td></tr>
-              <tr><td>Mức chính xác</td><td>Chung chung</td><td>Có dẫn chứng, phản biện</td><td>Tăng tính học thuật</td></tr>
-              <tr><td>Khả năng kiểm soát</td><td>Thấp</td><td>Cao</td><td>Dễ chỉnh sửa lặp lại</td></tr>
+              <tr><td>Cơ bản</td><td>Thấp</td><td>Thiếu cấu trúc</td><td>Trung bình</td></tr>
+              <tr><td>Cải tiến</td><td>Khá rõ</td><td>Có cấu trúc</td><td>Khá hữu ích</td></tr>
+              <tr><td>Nâng cao</td><td>Rất rõ ràng</td><td>Cấu trúc tốt</td><td>Rất hữu ích</td></tr>
             </tbody>
           </table>
         </div>
+
+        <h5 style={{ marginTop: 16 }}>Nguyên tắc viết prompt hiệu quả</h5>
+        <ul className="ul-bullet">
+          <li><b>Đủ:</b> cung cấp đủ thông tin đầu vào, đối tượng mục tiêu và định dạng mong muốn.</li>
+          <li><b>Thử sai:</b> nếu lần 1 chưa tốt, bổ sung ràng buộc thay vì viết lại từ đầu.</li>
+          <li><b>Sử dụng ví dụ:</b> đưa 1–2 mẫu đầu ra để AI bắt chước đúng phong cách cần.</li>
+          <li><b>Chuỗi tư duy (CoT):</b> yêu cầu AI “suy nghĩ từng bước” để giảm sai sót logic.</li>
+        </ul>
       </div>
     ),
     analysis: [
-      "Prompt cải tiến giúp AI hiểu rõ vai trò, phạm vi và cách trình bày.",
-      "AI phản hồi dựa trên ngữ cảnh & độ cụ thể của yêu cầu – càng rõ càng đúng.",
-      "Prompt Engineering biến AI thành trợ lý tư duy, không phải công cụ làm thay.",
+      "Prompt càng chi tiết, phản hồi AI càng có tổ chức và hữu ích – Prompt Nâng cao vượt trội nhờ đóng vai + chuỗi tư duy.",
+      "Cung cấp vai trò giúp AI giới hạn phạm vi kiến thức và phong cách ngôn ngữ phù hợp.",
+      "Yêu cầu định dạng đầu ra giúp tiết kiệm thời gian biên tập và dễ đánh giá kết quả.",
+      "Kỹ thuật đóng vai + dẫn dắt tư duy giúp cá nhân hóa nội dung theo nhu cầu học thuật cụ thể.",
     ],
     lesson: [
-      "Muốn AI trả lời tốt, phải đặt câu hỏi tốt.",
-      "Prompt hiệu quả cần: vai trò – bối cảnh – nhiệm vụ – tiêu chí – định dạng.",
+      "Muốn AI trả lời tốt, phải đặt câu hỏi tốt – đầu tư vào prompt tiết kiệm gấp nhiều lần thời gian biên tập.",
+      "Công thức cá nhân: Vai trò – Bối cảnh – Nhiệm vụ – Định dạng – Tiêu chí đánh giá.",
     ],
   },
   {
     id: 4, icon: Users,
     title: "Bài tập 4 – Sử dụng công cụ hợp tác trực tuyến cho dự án nhóm",
     tags: ["Teamwork", "Project management", "Trách nhiệm"],
-    goal: "Lập kế hoạch, phân công công việc và theo dõi tiến độ bằng công cụ trực tuyến.",
-    tools: "Trello, Notion, Google Sheets, Microsoft Planner.",
+    goal: "Ứng dụng bộ công cụ Google Workspace & Microsoft Teams để soạn thảo, lưu trữ và giao tiếp nhóm.",
+    tools: "Google Docs, Google Drive, Google Meet, Google Calendar, Microsoft Teams.",
     process: [
-      "Khởi tạo bảng Kanban với 4 cột: Chưa làm – Đang làm – Hoàn thành – Cần chỉnh sửa.",
-      "Phân công theo thế mạnh: nội dung, thiết kế, tổng hợp, thuyết trình.",
-      "Đặt hạn hoàn thành & nhắc lịch tự động.",
-      "Họp checkpoint hàng tuần trên Google Meet; cập nhật trạng thái trực tiếp.",
+      "Google Docs: khởi tạo khung nội dung bằng hệ thống Heading, cùng soạn thảo trực tiếp trong buổi họp.",
+      "Google Drive: đề xuất & sắp xếp lại cây thư mục nhóm, ghi chú phiên bản cho file thiết kế/ảnh.",
+      "Google Meet + Calendar: lên lịch họp định kỳ, ghi âm (Record) để lưu trữ tri thức của cuộc họp.",
+      "Microsoft Teams: giao việc trong khung chat để nhắc hạn cho bản thân và đồng đội.",
+      "Chuyển sang chế độ Suggesting khi chỉnh sửa nội dung quan trọng để tránh ghi đè.",
     ],
-    evidence: "Ảnh chụp bảng công việc nhóm & lịch sử cập nhật trạng thái.",
+    evidence: "Ảnh chụp Google Docs cộng tác, cấu trúc Drive, lịch Meet & bảng công việc trên Teams.",
     custom: (
       <div className="glass-card soft">
-        <h5>Bảng phân công công việc (mẫu)</h5>
+        <h5>3 nhóm công cụ đã sử dụng</h5>
         <div className="table-wrap">
           <table className="cmp-table">
-            <thead><tr><th>Thành viên</th><th>Nhiệm vụ</th><th>Hạn</th><th>Trạng thái</th><th>Ghi chú</th></tr></thead>
+            <thead><tr><th>Nhóm công cụ</th><th>Tác vụ cá nhân</th><th>Hiệu quả</th></tr></thead>
             <tbody>
-              <tr><td>Yến Ngọc</td><td>Tổng hợp nội dung & thiết kế Portfolio</td><td>15/12</td><td><span className="badge done">Hoàn thành</span></td><td>Đã kiểm tra chính tả</td></tr>
-              <tr><td>Thành viên B</td><td>Thu thập minh chứng & ảnh</td><td>12/12</td><td><span className="badge doing">Đang làm</span></td><td>Còn 2 ảnh</td></tr>
-              <tr><td>Thành viên C</td><td>Kiểm tra nội dung & phản biện</td><td>16/12</td><td><span className="badge todo">Chưa làm</span></td><td>Chờ bản cuối</td></tr>
-              <tr><td>Thành viên D</td><td>Thuyết trình & Q&A</td><td>18/12</td><td><span className="badge review">Cần chỉnh sửa</span></td><td>Bổ sung slide 5</td></tr>
+              <tr><td>Google Docs (soạn thảo)</td><td>Xây khung Heading, cùng viết nội dung, hoàn thiện số liệu & luận cứ</td><td>Xoá bỏ V1/V2/Final, luôn làm việc trên bản mới nhất; chỉnh trên điện thoại khi di chuyển</td></tr>
+              <tr><td>Google Drive (lưu trữ)</td><td>Thiết lập cây thư mục, quản lý phiên bản file thiết kế</td><td>Rèn tư duy hệ thống, an toàn dữ liệu nhờ tự động lưu & thùng rác</td></tr>
+              <tr><td>Meet + Teams (giao tiếp)</td><td>Lên lịch qua Calendar, giao việc trong chat Teams, ghi âm cuộc họp</td><td>Tập trung cao độ, lưu trữ tri thức của các quyết định nhóm</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h5 style={{ marginTop: 16 }}>Thách thức & cách giải quyết</h5>
+        <ul className="ul-bullet">
+          <li><b>Xung đột & quá tải thông tin:</b> nhiều người sửa cùng lúc → dùng chế độ <i>Suggesting</i> thay <i>Editing</i>; tách kênh công việc – cá nhân.</li>
+          <li><b>Chênh lệch kỹ năng công cụ:</b> hướng dẫn nhanh cách đặt tên file, tạo kênh, dùng tính năng nâng cao của Teams.</li>
+          <li><b>Rào cản gắn kết trực tuyến:</b> tận dụng Reactions, kênh “Social” để tăng tương tác và giảm áp lực.</li>
+        </ul>
+
+        <h5 style={{ marginTop: 16 }}>Bảng phân công công việc (mẫu Kanban)</h5>
+        <div className="table-wrap">
+          <table className="cmp-table">
+            <thead><tr><th>Thành viên</th><th>Nhiệm vụ</th><th>Hạn</th><th>Trạng thái</th></tr></thead>
+            <tbody>
+              <tr><td>Yến Ngọc</td><td>Tổng hợp nội dung & thiết kế Portfolio</td><td>15/12</td><td><span className="badge done">Hoàn thành</span></td></tr>
+              <tr><td>Thành viên B</td><td>Thu thập minh chứng & ảnh</td><td>12/12</td><td><span className="badge doing">Đang làm</span></td></tr>
+              <tr><td>Thành viên C</td><td>Kiểm tra nội dung & phản biện</td><td>16/12</td><td><span className="badge todo">Chưa làm</span></td></tr>
+              <tr><td>Thành viên D</td><td>Thuyết trình & Q&A</td><td>18/12</td><td><span className="badge review">Cần chỉnh sửa</span></td></tr>
             </tbody>
           </table>
         </div>
       </div>
     ),
     analysis: [
-      "Công cụ trực tuyến giúp nhóm làm việc minh bạch, theo dõi tiến độ dễ dàng.",
-      "Mỗi thành viên biết rõ nhiệm vụ của mình, tránh trùng lặp hoặc bỏ sót.",
-      "Trạng thái công việc giúp phát hiện vấn đề sớm và điều chỉnh kịp thời.",
+      "Docs + Drive + Meet/Teams tạo thành hệ sinh thái khép kín cho soạn thảo, lưu trữ, giao tiếp.",
+      "Chế độ Suggesting và ghi âm cuộc họp là hai kỹ thuật nhỏ nhưng giải quyết ~80% xung đột và thất lạc thông tin.",
+      "Quản lý file có hệ thống giúp rèn tư duy sắp xếp công việc – nền tảng cho các dự án lớn hơn.",
+      "Duy trì kết nối cảm xúc (Reactions, kênh Social) là yếu tố ngầm nhưng quan trọng của cộng tác trực tuyến.",
     ],
     lesson: [
-      "Làm việc nhóm hiệu quả cần kế hoạch rõ ràng và công cụ hỗ trợ phù hợp.",
-      "Công cụ số nâng cao trách nhiệm cá nhân và khả năng phối hợp tập thể.",
+      "Công cụ chỉ hiệu quả khi có quy ước sử dụng thống nhất (đặt tên file, chế độ chỉnh sửa, kênh giao tiếp).",
+      "Trách nhiệm cá nhân + minh bạch tiến độ = sức khỏe của một nhóm học tập trực tuyến.",
     ],
   },
   {
     id: 5, icon: Video,
     title: "Bài tập 5 – Sử dụng AI tạo sinh để hỗ trợ sáng tạo nội dung",
-    tags: ["AI content", "Video / Infographic", "Human-in-the-loop"],
-    goal: "Sử dụng AI tạo sinh để tạo sản phẩm số phục vụ học tập, có biên tập cá nhân.",
-    tools: "ChatGPT, Gemini, Canva, CapCut, DALL·E, ElevenLabs.",
+    tags: ["AI content", "Infographic", "Human-in-the-loop"],
+    goal: "Kết hợp nhiều công cụ AI (Gemini + ChatGPT + Canva Magic Design) để sản xuất infographic giáo dục.",
+    tools: "Google Gemini, ChatGPT, Canva Magic Design.",
     process: [
-      "Lên ý tưởng chủ đề: “AI có trách nhiệm trong học tập”.",
-      "Dùng ChatGPT viết kịch bản 60 giây.",
-      "Dùng DALL·E / Canva tạo hình ảnh minh họa.",
-      "Dùng ElevenLabs tạo giọng đọc; CapCut ghép video ngắn.",
-      "Biên tập lại: chỉnh lời thoại, kiểm tra thông tin, thêm nguồn.",
-      "Xuất bản sản phẩm cuối cùng có ghi chú “Có sử dụng AI hỗ trợ”.",
+      "Đặt cùng một prompt cho Gemini & ChatGPT: “Liệt kê 4 lợi ích cốt lõi của AI trong giáo dục, viết ngắn gọn cho infographic.”",
+      "So sánh 2 đầu ra, hợp nhất ý mạnh: cá nhân hóa, tự động chấm điểm, tiếp cận 24/7, phân tích dữ liệu học tập.",
+      "Dùng Canva Magic Design tạo bản thảo infographic (bố cục dọc, tông xanh, biểu tượng robot).",
+      "Việt hoá & tinh chỉnh font để khắc phục lỗi hiển thị dấu, chuẩn hoá thẩm mỹ.",
+      "Lồng ví dụ thực tế (ChatGPT, Gemini) để cá nhân hoá và fact-check số liệu trước khi xuất bản.",
     ],
-    evidence: "Video ngắn < 5 phút / infographic / poster sản phẩm.",
+    evidence: "Ảnh chụp prompt/đầu ra Gemini & ChatGPT, bản thảo Canva và infographic hoàn thiện.",
     custom: (
       <div className="glass-card soft">
-        <h5>Vai trò AI vs. con người trong quy trình</h5>
+        <h5>Chi tiết quy trình sử dụng AI</h5>
         <div className="table-wrap">
           <table className="cmp-table">
-            <thead><tr><th>Bước</th><th>AI đảm nhiệm</th><th>Con người đảm nhiệm</th></tr></thead>
+            <thead><tr><th>Công cụ AI</th><th>Vai trò</th><th>Kết quả nổi bật</th></tr></thead>
             <tbody>
-              <tr><td>Ý tưởng</td><td>Gợi ý hướng triển khai</td><td>Chọn góc nhìn, thông điệp</td></tr>
-              <tr><td>Kịch bản</td><td>Viết bản nháp</td><td>Chỉnh giọng văn, kiểm tra dữ kiện</td></tr>
-              <tr><td>Hình ảnh</td><td>Sinh ảnh minh họa</td><td>Chọn lọc, chỉnh sửa bố cục</td></tr>
-              <tr><td>Âm thanh</td><td>Đọc giọng nhân tạo</td><td>Điều chỉnh nhịp, cảm xúc</td></tr>
-              <tr><td>Hậu kỳ</td><td>Gợi ý hiệu ứng</td><td>Quyết định cuối cùng & xuất bản</td></tr>
+              <tr><td>Google Gemini</td><td>Khái quát hoá vấn đề, xoá rào cản ngôn ngữ</td><td>Cá nhân hoá lộ trình học, chấm điểm tự động, tiếp cận bình đẳng, phân tích dự báo</td></tr>
+              <tr><td>ChatGPT</td><td>Chuyên sâu, phân tích chi tiết</td><td>Cá nhân hoá học tập, tự động đánh giá, hỗ trợ 24/7, phân tích dữ liệu học tập</td></tr>
+              <tr><td>Canva Magic Design</td><td>Sinh bố cục sơ thảo</td><td>Bản thiết kế màu xanh, bố cục dọc, biểu tượng robot & không gian số hiện đại</td></tr>
             </tbody>
           </table>
         </div>
+
+        <h5 style={{ marginTop: 16 }}>Phương pháp hiệu chỉnh & tích hợp đầu ra</h5>
+        <ul className="ul-bullet">
+          <li><b>Hợp nhất nội dung:</b> ghép ưu thế phân tích của ChatGPT với khả năng “hỗ trợ 24/7” của Gemini.</li>
+          <li><b>Việt hoá thiết kế:</b> chuyển template Canva sang tiếng Việt, chỉnh font để khắc phục lỗi dấu.</li>
+          <li><b>Cá nhân hoá dữ liệu:</b> lồng ví dụ ChatGPT/Gemini vào mô tả cho gần gũi hơn bản gốc do AI khởi tạo.</li>
+          <li><b>Đánh giá tương quan:</b> Canva AI tối ưu ~80% thời gian dựng bố cục, phần thẩm mỹ vẫn cần con người tinh chỉnh.</li>
+        </ul>
+
+        <h5 style={{ marginTop: 16 }}>Vai trò AI vs. con người</h5>
+        <div className="table-wrap">
+          <table className="cmp-table">
+            <thead><tr><th>Bước</th><th>AI (“Trợ lý thực tập”)</th><th>Con người (“Tổng biên tập”)</th></tr></thead>
+            <tbody>
+              <tr><td>Ý tưởng</td><td>Gợi ý hướng triển khai</td><td>Chọn góc nhìn & thông điệp cuối</td></tr>
+              <tr><td>Nội dung</td><td>Viết bản nháp, tóm tắt</td><td>Fact-check, biên tập giọng văn</td></tr>
+              <tr><td>Thiết kế</td><td>Sinh bố cục, gợi ý phối màu</td><td>Chuẩn hoá thẩm mỹ, sửa lỗi font</td></tr>
+              <tr><td>Xuất bản</td><td>Đề xuất hiệu ứng</td><td>Quyết định cuối, ghi chú “có sử dụng AI”</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h5 style={{ marginTop: 16 }}>Vấn đề đạo đức & trách nhiệm</h5>
+        <ul className="ul-bullet">
+          <li><b>Tính xác thực:</b> luôn fact-check độc lập số liệu AI đưa ra để ngăn tin sai lệch.</li>
+          <li><b>Sở hữu trí tuệ:</b> minh bạch mức độ tham gia của AI, tôn trọng bản quyền dữ liệu/hình ảnh nguồn.</li>
+          <li><b>Tư duy độc lập:</b> tránh phụ thuộc AI để bảo tồn giá trị rèn luyện trí tuệ tự thân.</li>
+        </ul>
       </div>
     ),
     analysis: [
-      "AI giúp tăng tốc quá trình lên ý tưởng và sản xuất nội dung.",
-      "Người học vẫn phải kiểm duyệt, chỉnh sửa và đảm bảo tính chính xác.",
-      "Sản phẩm tốt là sự kết hợp giữa năng lực con người và công cụ AI.",
+      "AI có ưu điểm: tốc độ xử lý dữ liệu vượt trội, gợi ý phối màu/bố cục sáng tạo, tóm tắt nhanh phục vụ infographic.",
+      "Hạn chế: nội dung dễ rập khuôn, thiếu sắc thái cảm xúc; công cụ thiết kế còn lỗi font & ký tự trong ảnh.",
+      "Vai trò con người dịch chuyển sang “Tổng biên tập” – ra quyết định cuối và truyền “linh hồn” cho sản phẩm.",
+      "Kết hợp nhiều AI + biên tập con người cho kết quả tốt hơn dùng đơn lẻ một công cụ.",
     ],
     lesson: [
-      "AI là công cụ hỗ trợ sáng tạo, không thay thế tư duy cá nhân.",
-      "Cần chọn lọc, biên tập và chịu trách nhiệm với nội dung mình tạo ra.",
+      "AI là công cụ hỗ trợ sáng tạo, không thay thế tư duy cá nhân – luôn phải fact-check & minh bạch.",
+      "Sản phẩm truyền thông chất lượng = tốc độ AI + gu thẩm mỹ và trách nhiệm của con người.",
     ],
   },
   {
@@ -704,23 +780,68 @@ const PROJECTS: Project[] = [
     evidence: "Ảnh bộ nguyên tắc & bảng phân tích rủi ro đạo đức AI.",
     custom: (
       <div className="glass-card soft">
-        <h5>Bộ nguyên tắc sử dụng AI cá nhân</h5>
+        <h5>Chính sách & quan điểm AI trong đại học</h5>
+        <p className="muted">
+          AI được nhìn nhận là <b>công cụ hỗ trợ học tập</b>, <b>phương tiện tiếp cận tri thức</b> và <b>hỗ trợ sáng tạo/xử lý thông tin</b>.
+          Đồng thời đặt ra vấn đề: đạo văn, gian lận học thuật, thiếu minh bạch, phụ thuộc công nghệ — nên các trường xây dựng
+          định hướng và quy tắc sử dụng để bảo vệ trung thực học thuật.
+        </p>
+
+        <h5 style={{ marginTop: 16 }}>Thực nghiệm cá nhân với ChatGPT</h5>
+        <ul className="ul-bullet">
+          <li><b>Prompt 1:</b> Gợi ý dàn ý cho bài luận về AI trong giáo dục đại học.</li>
+          <li><b>Prompt 2:</b> Viết phần mở đầu ~150 từ theo phong cách học thuật.</li>
+          <li><b>Prompt 3:</b> Nêu 3 tác động tích cực + 2 tác động tiêu cực của AI trong giáo dục.</li>
+          <li><b>Prompt 4:</b> Viết đoạn kết luận ngắn theo phong cách học thuật.</li>
+        </ul>
+        <p className="muted">
+          Quy trình xử lý đầu ra: (1) kiểm tra độ chính xác, (2) đối chiếu tài liệu học thuật, (3) chỉnh sửa văn phong,
+          (4) bổ sung quan điểm & ví dụ cá nhân → đảm bảo bài giữ tính cá nhân và đúng đạo đức học thuật.
+        </p>
+
+        <h5 style={{ marginTop: 16 }}>Ranh giới hỗ trợ hợp lý ↔ gian lận</h5>
+        <div className="table-wrap">
+          <table className="cmp-table">
+            <thead><tr><th>Hợp lý (được khuyến khích)</th><th>Gian lận học thuật</th></tr></thead>
+            <tbody>
+              <tr><td>Gợi ý ý tưởng, dàn ý</td><td>Nộp nguyên văn nội dung AI tạo</td></tr>
+              <tr><td>Hỗ trợ tìm tài liệu</td><td>Không tự nghiên cứu hay chỉnh sửa</td></tr>
+              <tr><td>Kiểm tra lỗi diễn đạt</td><td>Không trích dẫn việc sử dụng AI</td></tr>
+              <tr><td>Xây dựng bố cục logic</td><td>Dùng AI trong kiểm tra trái quy định</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h5 style={{ marginTop: 16 }}>Bộ 7 nguyên tắc cá nhân</h5>
         <ol className="ol num">
-          <li>Không dùng AI để gian lận hoặc làm thay toàn bộ bài tập.</li>
-          <li>Luôn kiểm chứng thông tin do AI cung cấp.</li>
-          <li>Ghi rõ khi có sử dụng AI trong quá trình học tập.</li>
-          <li>Không nhập dữ liệu cá nhân hoặc thông tin nhạy cảm vào AI.</li>
-          <li>Không sao chép nguyên văn nội dung AI khi chưa kiểm tra & chỉnh sửa.</li>
-          <li>Dùng AI để hỗ trợ tư duy, không thay thế tư duy.</li>
-          <li>Chịu trách nhiệm cuối cùng với sản phẩm học tập của bản thân.</li>
+          <li>Sử dụng AI như công cụ hỗ trợ, không thay thế tư duy cá nhân.</li>
+          <li>Luôn kiểm tra và xác minh thông tin do AI cung cấp.</li>
+          <li>Không sao chép nguyên văn nội dung từ AI.</li>
+          <li>Minh bạch và trích dẫn khi sử dụng AI trong học tập.</li>
+          <li>Tôn trọng đạo đức học thuật và quyền sở hữu trí tuệ.</li>
+          <li>Kết hợp AI với tư duy phản biện và nghiên cứu độc lập.</li>
+          <li>Sử dụng AI nhằm nâng cao kiến thức và kỹ năng của bản thân.</li>
         </ol>
+
+        <h5 style={{ marginTop: 16 }}>Tác động 2 mặt lên quá trình học</h5>
+        <div className="table-wrap">
+          <table className="cmp-table">
+            <thead><tr><th>Tích cực</th><th>Tiêu cực</th></tr></thead>
+            <tbody>
+              <tr><td>Tiếp cận kiến thức nhanh hơn</td><td>Dễ phụ thuộc AI</td></tr>
+              <tr><td>Tiết kiệm thời gian nghiên cứu</td><td>Giảm khả năng tư duy độc lập</td></tr>
+              <tr><td>Cá nhân hoá việc học</td><td>Hạn chế kỹ năng viết & nghiên cứu nếu lạm dụng</td></tr>
+              <tr><td>Phát triển kỹ năng công nghệ</td><td>Rủi ro đạo văn nếu không trích dẫn AI</td></tr>
+            </tbody>
+          </table>
+        </div>
 
         <h5 style={{ marginTop: 16 }}>Phân tích rủi ro & giải pháp</h5>
         <div className="table-wrap">
           <table className="cmp-table">
             <thead><tr><th>Vấn đề</th><th>Rủi ro</th><th>Giải pháp cá nhân</th></tr></thead>
             <tbody>
-              <tr><td>Đạo văn</td><td>Copy nguyên văn AI</td><td>Viết lại bằng ngôn ngữ cá nhân</td></tr>
+              <tr><td>Đạo văn</td><td>Copy nguyên văn AI</td><td>Viết lại bằng ngôn ngữ cá nhân, trích dẫn AI</td></tr>
               <tr><td>Sai lệch thông tin</td><td>AI “bịa” dữ kiện</td><td>Đối chiếu ≥ 2 nguồn học thuật</td></tr>
               <tr><td>Thiên kiến thuật toán</td><td>Kết quả thiên lệch</td><td>Đưa nhiều góc nhìn, phản biện</td></tr>
               <tr><td>Quyền riêng tư</td><td>Rò rỉ dữ liệu cá nhân</td><td>Không nhập thông tin nhạy cảm</td></tr>
@@ -731,34 +852,38 @@ const PROJECTS: Project[] = [
       </div>
     ),
     analysis: [
-      "AI mang lại nhiều cơ hội nhưng cũng tạo ra rủi ro đạo đức học thuật.",
-      "Người học cần phát triển năng lực tự đánh giá, phản biện và kiểm chứng.",
-      "Sử dụng AI có trách nhiệm giúp bảo vệ tính trung thực và sáng tạo.",
+      "AI vừa mở ra cơ hội tiếp cận tri thức, cá nhân hoá học tập, vừa đặt ra rủi ro đạo văn, thiên kiến và phụ thuộc.",
+      "Ranh giới hợp lý vs. gian lận nằm ở việc có tự nghiên cứu, chỉnh sửa và trích dẫn AI hay không.",
+      "Người học phải chủ động fact-check, viết lại bằng ngôn ngữ của mình để tôn trọng quyền sở hữu trí tuệ.",
+      "Bộ nguyên tắc cá nhân 7 điều là “la bàn” đạo đức khi làm việc với AI trong học thuật.",
     ],
     lesson: [
-      "Trách nhiệm số là kỹ năng quan trọng trong thời đại AI.",
-      "Sử dụng AI đúng cách giúp người học phát triển bền vững hơn.",
+      "Trách nhiệm số là kỹ năng quan trọng trong thời đại AI – minh bạch việc sử dụng AI luôn tốt hơn giấu diếm.",
+      "AI kết hợp với tư duy phản biện & tự học chủ động = con đường phát triển bền vững cho sinh viên.",
     ],
   },
 ];
 
+// Physical filenames were kept from the initial upload order. The mapping below
+// aligns each website Bài with the PDF whose CONTENT actually matches it.
 export const EVIDENCE_FILES = [
-  "/evidence/bai1-quan-ly-file.pdf",
-  "/evidence/bai2-tim-kiem-hoc-thuat.pdf",
-  "/evidence/bai3-prompt-engineering.pdf",
-  "/evidence/bai4-cong-tac-truc-tuyen.pdf",
-  "/evidence/bai5-sang-tao-noi-dung-ai.pdf",
-  "/evidence/bai6-ai-co-trach-nhiem.pdf",
+  "/evidence/bai5-sang-tao-noi-dung-ai.pdf", // Bài 1 – Quản lý file (nội dung thực tế nằm ở file này)
+  "/evidence/bai1-quan-ly-file.pdf",         // Bài 2 – Tìm kiếm học thuật
+  "/evidence/bai4-cong-tac-truc-tuyen.pdf",  // Bài 3 – Prompt Engineering
+  "/evidence/bai3-prompt-engineering.pdf",   // Bài 4 – Cộng tác trực tuyến
+  "/evidence/bai2-tim-kiem-hoc-thuat.pdf",   // Bài 5 – Sáng tạo nội dung AI
+  "/evidence/bai6-ai-co-trach-nhiem.pdf",    // Bài 6 – AI có trách nhiệm
 ];
 
 export const EVIDENCE_IMAGES: string[][] = [
-  ["/evidence/img/bai1-1.jpg", "/evidence/img/bai1-2.jpg", "/evidence/img/bai1-3.jpg"],
-  ["/evidence/img/bai2-1.jpg", "/evidence/img/bai2-2.jpg", "/evidence/img/bai2-3.jpg", "/evidence/img/bai2-4.jpg"],
-  ["/evidence/img/bai3-1.jpg", "/evidence/img/bai3-2.jpg", "/evidence/img/bai3-3.jpg", "/evidence/img/bai3-4.jpg"],
-  ["/evidence/img/bai4-1.jpg", "/evidence/img/bai4-2.jpg", "/evidence/img/bai4-3.jpg", "/evidence/img/bai4-4.jpg", "/evidence/img/bai4-5.jpg", "/evidence/img/bai4-6.jpg", "/evidence/img/bai4-7.jpg"],
   ["/evidence/img/bai5-1.jpg", "/evidence/img/bai5-2.jpg", "/evidence/img/bai5-3.jpg", "/evidence/img/bai5-4.jpg"],
+  ["/evidence/img/bai1-1.jpg", "/evidence/img/bai1-2.jpg", "/evidence/img/bai1-3.jpg"],
+  ["/evidence/img/bai4-1.jpg", "/evidence/img/bai4-2.jpg", "/evidence/img/bai4-3.jpg", "/evidence/img/bai4-4.jpg", "/evidence/img/bai4-5.jpg", "/evidence/img/bai4-6.jpg", "/evidence/img/bai4-7.jpg"],
+  ["/evidence/img/bai3-1.jpg", "/evidence/img/bai3-2.jpg", "/evidence/img/bai3-3.jpg", "/evidence/img/bai3-4.jpg"],
+  ["/evidence/img/bai2-1.jpg", "/evidence/img/bai2-2.jpg", "/evidence/img/bai2-3.jpg", "/evidence/img/bai2-4.jpg"],
   ["/evidence/img/bai6-1.jpg", "/evidence/img/bai6-2.jpg", "/evidence/img/bai6-3.jpg", "/evidence/img/bai6-4.jpg", "/evidence/img/bai6-5.jpg", "/evidence/img/bai6-6.jpg", "/evidence/img/bai6-7.jpg"],
 ];
+
 
 
 const EVIDENCE = [
