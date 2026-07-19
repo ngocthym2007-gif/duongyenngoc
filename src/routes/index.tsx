@@ -744,6 +744,16 @@ export const EVIDENCE_FILES = [
   "/evidence/bai6-ai-co-trach-nhiem.pdf",
 ];
 
+export const EVIDENCE_IMAGES: string[][] = [
+  ["/evidence/img/bai1-1.jpg", "/evidence/img/bai1-2.jpg", "/evidence/img/bai1-3.jpg"],
+  ["/evidence/img/bai2-1.jpg", "/evidence/img/bai2-2.jpg", "/evidence/img/bai2-3.jpg", "/evidence/img/bai2-4.jpg"],
+  ["/evidence/img/bai3-1.jpg", "/evidence/img/bai3-2.jpg", "/evidence/img/bai3-3.jpg", "/evidence/img/bai3-4.jpg"],
+  ["/evidence/img/bai4-1.jpg", "/evidence/img/bai4-2.jpg", "/evidence/img/bai4-3.jpg", "/evidence/img/bai4-4.jpg", "/evidence/img/bai4-5.jpg", "/evidence/img/bai4-6.jpg", "/evidence/img/bai4-7.jpg"],
+  ["/evidence/img/bai5-1.jpg", "/evidence/img/bai5-2.jpg", "/evidence/img/bai5-3.jpg", "/evidence/img/bai5-4.jpg"],
+  ["/evidence/img/bai6-1.jpg", "/evidence/img/bai6-2.jpg", "/evidence/img/bai6-3.jpg", "/evidence/img/bai6-4.jpg", "/evidence/img/bai6-5.jpg", "/evidence/img/bai6-6.jpg", "/evidence/img/bai6-7.jpg"],
+];
+
+
 const EVIDENCE = [
   { title: "Bài 1 – Quản lý file & thư mục", desc: "Bản PDF minh chứng hệ thống thư mục & quy tắc đặt tên.", gradient: "linear-gradient(135deg,#ffd6e7,#cfe4ff)", file: EVIDENCE_FILES[0] },
   { title: "Bài 2 – Tìm kiếm học thuật", desc: "Bản PDF minh chứng kết quả tìm kiếm & bảng đánh giá nguồn.", gradient: "linear-gradient(135deg,#cfe4ff,#e7dcff)", file: EVIDENCE_FILES[1] },
