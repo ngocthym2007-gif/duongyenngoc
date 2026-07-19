@@ -641,81 +641,128 @@ const PROJECTS: Project[] = [
     id: 4, icon: Users,
     title: "Bài tập 4 – Sử dụng công cụ hợp tác trực tuyến cho dự án nhóm",
     tags: ["Teamwork", "Project management", "Trách nhiệm"],
-    goal: "Lập kế hoạch, phân công công việc và theo dõi tiến độ bằng công cụ trực tuyến.",
-    tools: "Trello, Notion, Google Sheets, Microsoft Planner.",
+    goal: "Ứng dụng bộ công cụ Google Workspace & Microsoft Teams để soạn thảo, lưu trữ và giao tiếp nhóm.",
+    tools: "Google Docs, Google Drive, Google Meet, Google Calendar, Microsoft Teams.",
     process: [
-      "Khởi tạo bảng Kanban với 4 cột: Chưa làm – Đang làm – Hoàn thành – Cần chỉnh sửa.",
-      "Phân công theo thế mạnh: nội dung, thiết kế, tổng hợp, thuyết trình.",
-      "Đặt hạn hoàn thành & nhắc lịch tự động.",
-      "Họp checkpoint hàng tuần trên Google Meet; cập nhật trạng thái trực tiếp.",
+      "Google Docs: khởi tạo khung nội dung bằng hệ thống Heading, cùng soạn thảo trực tiếp trong buổi họp.",
+      "Google Drive: đề xuất & sắp xếp lại cây thư mục nhóm, ghi chú phiên bản cho file thiết kế/ảnh.",
+      "Google Meet + Calendar: lên lịch họp định kỳ, ghi âm (Record) để lưu trữ tri thức của cuộc họp.",
+      "Microsoft Teams: giao việc trong khung chat để nhắc hạn cho bản thân và đồng đội.",
+      "Chuyển sang chế độ Suggesting khi chỉnh sửa nội dung quan trọng để tránh ghi đè.",
     ],
-    evidence: "Ảnh chụp bảng công việc nhóm & lịch sử cập nhật trạng thái.",
+    evidence: "Ảnh chụp Google Docs cộng tác, cấu trúc Drive, lịch Meet & bảng công việc trên Teams.",
     custom: (
       <div className="glass-card soft">
-        <h5>Bảng phân công công việc (mẫu)</h5>
+        <h5>3 nhóm công cụ đã sử dụng</h5>
         <div className="table-wrap">
           <table className="cmp-table">
-            <thead><tr><th>Thành viên</th><th>Nhiệm vụ</th><th>Hạn</th><th>Trạng thái</th><th>Ghi chú</th></tr></thead>
+            <thead><tr><th>Nhóm công cụ</th><th>Tác vụ cá nhân</th><th>Hiệu quả</th></tr></thead>
             <tbody>
-              <tr><td>Yến Ngọc</td><td>Tổng hợp nội dung & thiết kế Portfolio</td><td>15/12</td><td><span className="badge done">Hoàn thành</span></td><td>Đã kiểm tra chính tả</td></tr>
-              <tr><td>Thành viên B</td><td>Thu thập minh chứng & ảnh</td><td>12/12</td><td><span className="badge doing">Đang làm</span></td><td>Còn 2 ảnh</td></tr>
-              <tr><td>Thành viên C</td><td>Kiểm tra nội dung & phản biện</td><td>16/12</td><td><span className="badge todo">Chưa làm</span></td><td>Chờ bản cuối</td></tr>
-              <tr><td>Thành viên D</td><td>Thuyết trình & Q&A</td><td>18/12</td><td><span className="badge review">Cần chỉnh sửa</span></td><td>Bổ sung slide 5</td></tr>
+              <tr><td>Google Docs (soạn thảo)</td><td>Xây khung Heading, cùng viết nội dung, hoàn thiện số liệu & luận cứ</td><td>Xoá bỏ V1/V2/Final, luôn làm việc trên bản mới nhất; chỉnh trên điện thoại khi di chuyển</td></tr>
+              <tr><td>Google Drive (lưu trữ)</td><td>Thiết lập cây thư mục, quản lý phiên bản file thiết kế</td><td>Rèn tư duy hệ thống, an toàn dữ liệu nhờ tự động lưu & thùng rác</td></tr>
+              <tr><td>Meet + Teams (giao tiếp)</td><td>Lên lịch qua Calendar, giao việc trong chat Teams, ghi âm cuộc họp</td><td>Tập trung cao độ, lưu trữ tri thức của các quyết định nhóm</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h5 style={{ marginTop: 16 }}>Thách thức & cách giải quyết</h5>
+        <ul className="ul-bullet">
+          <li><b>Xung đột & quá tải thông tin:</b> nhiều người sửa cùng lúc → dùng chế độ <i>Suggesting</i> thay <i>Editing</i>; tách kênh công việc – cá nhân.</li>
+          <li><b>Chênh lệch kỹ năng công cụ:</b> hướng dẫn nhanh cách đặt tên file, tạo kênh, dùng tính năng nâng cao của Teams.</li>
+          <li><b>Rào cản gắn kết trực tuyến:</b> tận dụng Reactions, kênh “Social” để tăng tương tác và giảm áp lực.</li>
+        </ul>
+
+        <h5 style={{ marginTop: 16 }}>Bảng phân công công việc (mẫu Kanban)</h5>
+        <div className="table-wrap">
+          <table className="cmp-table">
+            <thead><tr><th>Thành viên</th><th>Nhiệm vụ</th><th>Hạn</th><th>Trạng thái</th></tr></thead>
+            <tbody>
+              <tr><td>Yến Ngọc</td><td>Tổng hợp nội dung & thiết kế Portfolio</td><td>15/12</td><td><span className="badge done">Hoàn thành</span></td></tr>
+              <tr><td>Thành viên B</td><td>Thu thập minh chứng & ảnh</td><td>12/12</td><td><span className="badge doing">Đang làm</span></td></tr>
+              <tr><td>Thành viên C</td><td>Kiểm tra nội dung & phản biện</td><td>16/12</td><td><span className="badge todo">Chưa làm</span></td></tr>
+              <tr><td>Thành viên D</td><td>Thuyết trình & Q&A</td><td>18/12</td><td><span className="badge review">Cần chỉnh sửa</span></td></tr>
             </tbody>
           </table>
         </div>
       </div>
     ),
     analysis: [
-      "Công cụ trực tuyến giúp nhóm làm việc minh bạch, theo dõi tiến độ dễ dàng.",
-      "Mỗi thành viên biết rõ nhiệm vụ của mình, tránh trùng lặp hoặc bỏ sót.",
-      "Trạng thái công việc giúp phát hiện vấn đề sớm và điều chỉnh kịp thời.",
+      "Docs + Drive + Meet/Teams tạo thành hệ sinh thái khép kín cho soạn thảo, lưu trữ, giao tiếp.",
+      "Chế độ Suggesting và ghi âm cuộc họp là hai kỹ thuật nhỏ nhưng giải quyết ~80% xung đột và thất lạc thông tin.",
+      "Quản lý file có hệ thống giúp rèn tư duy sắp xếp công việc – nền tảng cho các dự án lớn hơn.",
+      "Duy trì kết nối cảm xúc (Reactions, kênh Social) là yếu tố ngầm nhưng quan trọng của cộng tác trực tuyến.",
     ],
     lesson: [
-      "Làm việc nhóm hiệu quả cần kế hoạch rõ ràng và công cụ hỗ trợ phù hợp.",
-      "Công cụ số nâng cao trách nhiệm cá nhân và khả năng phối hợp tập thể.",
+      "Công cụ chỉ hiệu quả khi có quy ước sử dụng thống nhất (đặt tên file, chế độ chỉnh sửa, kênh giao tiếp).",
+      "Trách nhiệm cá nhân + minh bạch tiến độ = sức khỏe của một nhóm học tập trực tuyến.",
     ],
   },
   {
     id: 5, icon: Video,
     title: "Bài tập 5 – Sử dụng AI tạo sinh để hỗ trợ sáng tạo nội dung",
-    tags: ["AI content", "Video / Infographic", "Human-in-the-loop"],
-    goal: "Sử dụng AI tạo sinh để tạo sản phẩm số phục vụ học tập, có biên tập cá nhân.",
-    tools: "ChatGPT, Gemini, Canva, CapCut, DALL·E, ElevenLabs.",
+    tags: ["AI content", "Infographic", "Human-in-the-loop"],
+    goal: "Kết hợp nhiều công cụ AI (Gemini + ChatGPT + Canva Magic Design) để sản xuất infographic giáo dục.",
+    tools: "Google Gemini, ChatGPT, Canva Magic Design.",
     process: [
-      "Lên ý tưởng chủ đề: “AI có trách nhiệm trong học tập”.",
-      "Dùng ChatGPT viết kịch bản 60 giây.",
-      "Dùng DALL·E / Canva tạo hình ảnh minh họa.",
-      "Dùng ElevenLabs tạo giọng đọc; CapCut ghép video ngắn.",
-      "Biên tập lại: chỉnh lời thoại, kiểm tra thông tin, thêm nguồn.",
-      "Xuất bản sản phẩm cuối cùng có ghi chú “Có sử dụng AI hỗ trợ”.",
+      "Đặt cùng một prompt cho Gemini & ChatGPT: “Liệt kê 4 lợi ích cốt lõi của AI trong giáo dục, viết ngắn gọn cho infographic.”",
+      "So sánh 2 đầu ra, hợp nhất ý mạnh: cá nhân hóa, tự động chấm điểm, tiếp cận 24/7, phân tích dữ liệu học tập.",
+      "Dùng Canva Magic Design tạo bản thảo infographic (bố cục dọc, tông xanh, biểu tượng robot).",
+      "Việt hoá & tinh chỉnh font để khắc phục lỗi hiển thị dấu, chuẩn hoá thẩm mỹ.",
+      "Lồng ví dụ thực tế (ChatGPT, Gemini) để cá nhân hoá và fact-check số liệu trước khi xuất bản.",
     ],
-    evidence: "Video ngắn < 5 phút / infographic / poster sản phẩm.",
+    evidence: "Ảnh chụp prompt/đầu ra Gemini & ChatGPT, bản thảo Canva và infographic hoàn thiện.",
     custom: (
       <div className="glass-card soft">
-        <h5>Vai trò AI vs. con người trong quy trình</h5>
+        <h5>Chi tiết quy trình sử dụng AI</h5>
         <div className="table-wrap">
           <table className="cmp-table">
-            <thead><tr><th>Bước</th><th>AI đảm nhiệm</th><th>Con người đảm nhiệm</th></tr></thead>
+            <thead><tr><th>Công cụ AI</th><th>Vai trò</th><th>Kết quả nổi bật</th></tr></thead>
             <tbody>
-              <tr><td>Ý tưởng</td><td>Gợi ý hướng triển khai</td><td>Chọn góc nhìn, thông điệp</td></tr>
-              <tr><td>Kịch bản</td><td>Viết bản nháp</td><td>Chỉnh giọng văn, kiểm tra dữ kiện</td></tr>
-              <tr><td>Hình ảnh</td><td>Sinh ảnh minh họa</td><td>Chọn lọc, chỉnh sửa bố cục</td></tr>
-              <tr><td>Âm thanh</td><td>Đọc giọng nhân tạo</td><td>Điều chỉnh nhịp, cảm xúc</td></tr>
-              <tr><td>Hậu kỳ</td><td>Gợi ý hiệu ứng</td><td>Quyết định cuối cùng & xuất bản</td></tr>
+              <tr><td>Google Gemini</td><td>Khái quát hoá vấn đề, xoá rào cản ngôn ngữ</td><td>Cá nhân hoá lộ trình học, chấm điểm tự động, tiếp cận bình đẳng, phân tích dự báo</td></tr>
+              <tr><td>ChatGPT</td><td>Chuyên sâu, phân tích chi tiết</td><td>Cá nhân hoá học tập, tự động đánh giá, hỗ trợ 24/7, phân tích dữ liệu học tập</td></tr>
+              <tr><td>Canva Magic Design</td><td>Sinh bố cục sơ thảo</td><td>Bản thiết kế màu xanh, bố cục dọc, biểu tượng robot & không gian số hiện đại</td></tr>
             </tbody>
           </table>
         </div>
+
+        <h5 style={{ marginTop: 16 }}>Phương pháp hiệu chỉnh & tích hợp đầu ra</h5>
+        <ul className="ul-bullet">
+          <li><b>Hợp nhất nội dung:</b> ghép ưu thế phân tích của ChatGPT với khả năng “hỗ trợ 24/7” của Gemini.</li>
+          <li><b>Việt hoá thiết kế:</b> chuyển template Canva sang tiếng Việt, chỉnh font để khắc phục lỗi dấu.</li>
+          <li><b>Cá nhân hoá dữ liệu:</b> lồng ví dụ ChatGPT/Gemini vào mô tả cho gần gũi hơn bản gốc do AI khởi tạo.</li>
+          <li><b>Đánh giá tương quan:</b> Canva AI tối ưu ~80% thời gian dựng bố cục, phần thẩm mỹ vẫn cần con người tinh chỉnh.</li>
+        </ul>
+
+        <h5 style={{ marginTop: 16 }}>Vai trò AI vs. con người</h5>
+        <div className="table-wrap">
+          <table className="cmp-table">
+            <thead><tr><th>Bước</th><th>AI (“Trợ lý thực tập”)</th><th>Con người (“Tổng biên tập”)</th></tr></thead>
+            <tbody>
+              <tr><td>Ý tưởng</td><td>Gợi ý hướng triển khai</td><td>Chọn góc nhìn & thông điệp cuối</td></tr>
+              <tr><td>Nội dung</td><td>Viết bản nháp, tóm tắt</td><td>Fact-check, biên tập giọng văn</td></tr>
+              <tr><td>Thiết kế</td><td>Sinh bố cục, gợi ý phối màu</td><td>Chuẩn hoá thẩm mỹ, sửa lỗi font</td></tr>
+              <tr><td>Xuất bản</td><td>Đề xuất hiệu ứng</td><td>Quyết định cuối, ghi chú “có sử dụng AI”</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h5 style={{ marginTop: 16 }}>Vấn đề đạo đức & trách nhiệm</h5>
+        <ul className="ul-bullet">
+          <li><b>Tính xác thực:</b> luôn fact-check độc lập số liệu AI đưa ra để ngăn tin sai lệch.</li>
+          <li><b>Sở hữu trí tuệ:</b> minh bạch mức độ tham gia của AI, tôn trọng bản quyền dữ liệu/hình ảnh nguồn.</li>
+          <li><b>Tư duy độc lập:</b> tránh phụ thuộc AI để bảo tồn giá trị rèn luyện trí tuệ tự thân.</li>
+        </ul>
       </div>
     ),
     analysis: [
-      "AI giúp tăng tốc quá trình lên ý tưởng và sản xuất nội dung.",
-      "Người học vẫn phải kiểm duyệt, chỉnh sửa và đảm bảo tính chính xác.",
-      "Sản phẩm tốt là sự kết hợp giữa năng lực con người và công cụ AI.",
+      "AI có ưu điểm: tốc độ xử lý dữ liệu vượt trội, gợi ý phối màu/bố cục sáng tạo, tóm tắt nhanh phục vụ infographic.",
+      "Hạn chế: nội dung dễ rập khuôn, thiếu sắc thái cảm xúc; công cụ thiết kế còn lỗi font & ký tự trong ảnh.",
+      "Vai trò con người dịch chuyển sang “Tổng biên tập” – ra quyết định cuối và truyền “linh hồn” cho sản phẩm.",
+      "Kết hợp nhiều AI + biên tập con người cho kết quả tốt hơn dùng đơn lẻ một công cụ.",
     ],
     lesson: [
-      "AI là công cụ hỗ trợ sáng tạo, không thay thế tư duy cá nhân.",
-      "Cần chọn lọc, biên tập và chịu trách nhiệm với nội dung mình tạo ra.",
+      "AI là công cụ hỗ trợ sáng tạo, không thay thế tư duy cá nhân – luôn phải fact-check & minh bạch.",
+      "Sản phẩm truyền thông chất lượng = tốc độ AI + gu thẩm mỹ và trách nhiệm của con người.",
     ],
   },
   {
