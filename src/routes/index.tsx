@@ -997,4 +997,9 @@ p{margin:0; color:var(--ink-700)}
   .proj-tags{margin-left:0}
   .interest-list{grid-template-columns:1fr}
 }
+.pdf-ph{display:flex; flex-direction:column; align-items:flex-start; gap:10px; padding:16px}
+.pdf-btn{display:inline-flex; align-items:center; gap:6px; padding:8px 14px; border-radius:999px; background:linear-gradient(135deg,var(--pink-300),var(--blue-300)); color:#fff; font-weight:600; font-size:13px; text-decoration:none; box-shadow:var(--shadow-sm)}
+.pdf-btn:hover{transform:translateY(-1px)}
+.pdf-frame{width:100%; height:520px; margin-top:12px; border:1px solid var(--border); border-radius:14px; background:#fff; box-shadow:var(--shadow-sm)}
+@media (max-width: 700px){ .pdf-frame{height:380px} }
 `;
