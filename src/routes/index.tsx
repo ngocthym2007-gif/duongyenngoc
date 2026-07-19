@@ -235,14 +235,14 @@ function Portfolio() {
         <div className="gallery">
           {EVIDENCE.map((e, i) => (
             <div key={i} className="ev-card reveal">
-              <div className="ev-img" style={{ background: e.gradient }}>
-                <ImageIcon size={36} />
-                <span>Thay bằng minh chứng thật</span>
-              </div>
+              <a className="ev-img" href={e.file} target="_blank" rel="noreferrer" style={{ background: e.gradient, textDecoration: "none" }}>
+                <FileText size={36} />
+                <span>Xem PDF minh chứng</span>
+              </a>
               <div className="ev-body">
                 <h4>{e.title}</h4>
                 <p>{e.desc}</p>
-                <button className="link">Xem chi tiết <ChevronRight size={14}/></button>
+                <a className="link" href={e.file} target="_blank" rel="noreferrer">Mở file PDF <ChevronRight size={14}/></a>
               </div>
             </div>
           ))}
