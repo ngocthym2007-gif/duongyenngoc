@@ -392,11 +392,20 @@ function ProjectCard({ p, index }: { p: Project; index: number }) {
         <Block icon={<BookOpen size={16}/>} title="Quá trình thực hiện">
           <ol className="ol">{p.process.map((x, i) => <li key={i}>{x}</li>)}</ol>
         </Block>
-        <Block icon={<ImageIcon size={16}/>} title="Sản phẩm / minh chứng">
-          <div className="ph">
-            <ImageIcon size={28}/>
+        <Block icon={<FileText size={16}/>} title="Sản phẩm / minh chứng">
+          <div className="ph pdf-ph">
+            <FileText size={28}/>
             <span>{p.evidence}</span>
+            <a className="pdf-btn" href={EVIDENCE_FILES[index - 1]} target="_blank" rel="noreferrer">
+              <Download size={14}/> Mở PDF Bài {index}
+            </a>
           </div>
+          <iframe
+            title={`Minh chứng Bài ${index}`}
+            src={EVIDENCE_FILES[index - 1]}
+            className="pdf-frame"
+            loading="lazy"
+          />
         </Block>
       </div>
 
