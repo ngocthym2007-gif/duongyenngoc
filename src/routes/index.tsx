@@ -657,18 +657,6 @@ const PROJECTS: Project[] = [
           <li><b>Rào cản gắn kết trực tuyến:</b> tận dụng Reactions, kênh “Social” để tăng tương tác và giảm áp lực.</li>
         </ul>
 
-        <h5 style={{ marginTop: 16 }}>Bảng phân công công việc (mẫu Kanban)</h5>
-        <div className="table-wrap">
-          <table className="cmp-table">
-            <thead><tr><th>Thành viên</th><th>Nhiệm vụ</th><th>Hạn</th><th>Trạng thái</th></tr></thead>
-            <tbody>
-              <tr><td>Yến Ngọc</td><td>Tổng hợp nội dung & thiết kế Portfolio</td><td>15/12</td><td><span className="badge done">Hoàn thành</span></td></tr>
-              <tr><td>Thành viên B</td><td>Thu thập minh chứng & ảnh</td><td>12/12</td><td><span className="badge doing">Đang làm</span></td></tr>
-              <tr><td>Thành viên C</td><td>Kiểm tra nội dung & phản biện</td><td>16/12</td><td><span className="badge todo">Chưa làm</span></td></tr>
-              <tr><td>Thành viên D</td><td>Thuyết trình & Q&A</td><td>18/12</td><td><span className="badge review">Cần chỉnh sửa</span></td></tr>
-            </tbody>
-          </table>
-        </div>
       </div>
     ),
     analysis: [
