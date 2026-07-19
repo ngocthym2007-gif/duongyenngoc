@@ -235,9 +235,8 @@ function Portfolio() {
         <div className="gallery">
           {EVIDENCE.map((e, i) => (
             <div key={i} className="ev-card reveal">
-              <a className="ev-img" href={e.file} target="_blank" rel="noreferrer" style={{ background: e.gradient, textDecoration: "none" }}>
-                <FileText size={36} />
-                <span>Xem PDF minh chứng</span>
+              <a className="ev-img ev-img-photo" href={e.file} target="_blank" rel="noreferrer">
+                <img src={EVIDENCE_IMAGES[i][0]} alt={e.title} loading="lazy" />
               </a>
               <div className="ev-body">
                 <h4>{e.title}</h4>
