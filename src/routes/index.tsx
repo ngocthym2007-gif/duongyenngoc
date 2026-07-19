@@ -126,7 +126,9 @@ function Portfolio() {
 
           <div className="hero-card reveal">
             <div className="avatar-wrap">
-              <div className="avatar">YN</div>
+              <div className="avatar avatar-photo">
+                <img src={AVATAR_URL} alt="Dương Thị Yến Ngọc" />
+              </div>
               <span className="avatar-ring" />
             </div>
             <h3>Dương Thị Yến Ngọc</h3>
