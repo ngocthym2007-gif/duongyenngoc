@@ -742,23 +742,26 @@ const PROJECTS: Project[] = [
   },
 ];
 
+// Physical filenames were kept from the initial upload order. The mapping below
+// aligns each website Bài with the PDF whose CONTENT actually matches it.
 export const EVIDENCE_FILES = [
-  "/evidence/bai1-quan-ly-file.pdf",
-  "/evidence/bai2-tim-kiem-hoc-thuat.pdf",
-  "/evidence/bai3-prompt-engineering.pdf",
-  "/evidence/bai4-cong-tac-truc-tuyen.pdf",
-  "/evidence/bai5-sang-tao-noi-dung-ai.pdf",
-  "/evidence/bai6-ai-co-trach-nhiem.pdf",
+  "/evidence/bai5-sang-tao-noi-dung-ai.pdf", // Bài 1 – Quản lý file (nội dung thực tế nằm ở file này)
+  "/evidence/bai1-quan-ly-file.pdf",         // Bài 2 – Tìm kiếm học thuật
+  "/evidence/bai4-cong-tac-truc-tuyen.pdf",  // Bài 3 – Prompt Engineering
+  "/evidence/bai3-prompt-engineering.pdf",   // Bài 4 – Cộng tác trực tuyến
+  "/evidence/bai2-tim-kiem-hoc-thuat.pdf",   // Bài 5 – Sáng tạo nội dung AI
+  "/evidence/bai6-ai-co-trach-nhiem.pdf",    // Bài 6 – AI có trách nhiệm
 ];
 
 export const EVIDENCE_IMAGES: string[][] = [
-  ["/evidence/img/bai1-1.jpg", "/evidence/img/bai1-2.jpg", "/evidence/img/bai1-3.jpg"],
-  ["/evidence/img/bai2-1.jpg", "/evidence/img/bai2-2.jpg", "/evidence/img/bai2-3.jpg", "/evidence/img/bai2-4.jpg"],
-  ["/evidence/img/bai3-1.jpg", "/evidence/img/bai3-2.jpg", "/evidence/img/bai3-3.jpg", "/evidence/img/bai3-4.jpg"],
-  ["/evidence/img/bai4-1.jpg", "/evidence/img/bai4-2.jpg", "/evidence/img/bai4-3.jpg", "/evidence/img/bai4-4.jpg", "/evidence/img/bai4-5.jpg", "/evidence/img/bai4-6.jpg", "/evidence/img/bai4-7.jpg"],
   ["/evidence/img/bai5-1.jpg", "/evidence/img/bai5-2.jpg", "/evidence/img/bai5-3.jpg", "/evidence/img/bai5-4.jpg"],
+  ["/evidence/img/bai1-1.jpg", "/evidence/img/bai1-2.jpg", "/evidence/img/bai1-3.jpg"],
+  ["/evidence/img/bai4-1.jpg", "/evidence/img/bai4-2.jpg", "/evidence/img/bai4-3.jpg", "/evidence/img/bai4-4.jpg", "/evidence/img/bai4-5.jpg", "/evidence/img/bai4-6.jpg", "/evidence/img/bai4-7.jpg"],
+  ["/evidence/img/bai3-1.jpg", "/evidence/img/bai3-2.jpg", "/evidence/img/bai3-3.jpg", "/evidence/img/bai3-4.jpg"],
+  ["/evidence/img/bai2-1.jpg", "/evidence/img/bai2-2.jpg", "/evidence/img/bai2-3.jpg", "/evidence/img/bai2-4.jpg"],
   ["/evidence/img/bai6-1.jpg", "/evidence/img/bai6-2.jpg", "/evidence/img/bai6-3.jpg", "/evidence/img/bai6-4.jpg", "/evidence/img/bai6-5.jpg", "/evidence/img/bai6-6.jpg", "/evidence/img/bai6-7.jpg"],
 ];
+
 
 
 const EVIDENCE = [
