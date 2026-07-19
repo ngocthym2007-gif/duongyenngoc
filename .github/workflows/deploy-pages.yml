@@ -27,6 +27,20 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
+      - name: Normalize asset paths for project Pages
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+
+          page = Path("docs/index.html")
+          html = page.read_text(encoding="utf-8")
+          html = html.replace('src="/evidence/', 'src="./evidence/')
+          html = html.replace('href="/evidence/', 'href="./evidence/')
+          html = html.replace('src="/yen-ngoc.jpg"', 'src="./yen-ngoc.jpg"')
+          html = html.replace('href="/yen-ngoc.jpg"', 'href="./yen-ngoc.jpg"')
+          page.write_text(html, encoding="utf-8")
+          PY
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
