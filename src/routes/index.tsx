@@ -480,16 +480,28 @@ const PROJECTS: Project[] = [
         <code className="code">NMCNS_Bai01_QuanLyTep_2026_v1.pdf</code>
         <code className="code">MonHoc_Chuong_BaiTap_Ngay_PhienBan.docx</code>
         <p className="muted">Giúp tìm kiếm nhanh, phân biệt phiên bản, hỗ trợ chia sẻ và tránh nhầm lẫn khi làm việc lâu dài.</p>
+
+        <h5 style={{ marginTop: 16 }}>Điểm nhấn báo cáo Bài 1</h5>
+        <ol className="ol num">
+          <li><b>Mở File Explorer</b>: <code className="code">Windows + E</code>, truy cập <i>This PC</i> → ổ D/E hoặc thư mục <i>Documents</i>.</li>
+          <li><b>Tạo thư mục chính</b>: chuột phải → <i>New → Folder</i>, đặt tên <code className="code">ThucHanh_DuongThiYenNgoc</code>.</li>
+          <li><b>Tạo & đổi tên tệp</b>: <i>New → Text Document</i> tạo <code className="code">GhiChu.txt</code>, sau đó Rename thành <code className="code">GhiChuQuanTrong.txt</code>.</li>
+          <li><b>Sao chép & di chuyển</b>: dùng <code className="code">Ctrl+C / Ctrl+V</code> để copy sang thư mục con <i>TaiLieu</i>; <code className="code">Ctrl+X / Ctrl+V</code> để cut – phân biệt rõ hai thao tác.</li>
+          <li><b>Xóa – Xóa vĩnh viễn – Khôi phục</b>: <i>Delete</i> đưa vào Recycle Bin; <code className="code">Shift + Delete</code> xóa vĩnh viễn; <i>Restore</i> từ Recycle Bin khi cần lấy lại.</li>
+          <li><b>Tổ chức phân tầng</b>: thư mục con <i>TaiLieu</i>, phân loại theo bài tập, hình minh chứng, sản phẩm cuối kỳ.</li>
+        </ol>
       </div>
     ),
     analysis: [
-      "Cấu trúc thư mục phân tầng giúp dữ liệu dễ tìm, tránh thất lạc và thuận tiện khi nộp bài.",
-      "Quy tắc đặt tên giúp phân biệt phiên bản cũ – mới, hỗ trợ cộng tác lâu dài.",
-      "Việc sao lưu đám mây giảm rủi ro mất dữ liệu khi hỏng thiết bị.",
+      "Thao tác chuẩn với File Explorer (tạo, đổi tên, copy, cut, delete, restore) là kỹ năng gốc của công dân số.",
+      "Cấu trúc thư mục phân tầng theo môn – bài – phiên bản giúp dữ liệu dễ tìm, tránh thất lạc và thuận tiện khi nộp bài.",
+      "Quy tắc đặt tên nhất quán giúp phân biệt phiên bản cũ – mới, hỗ trợ cộng tác lâu dài.",
+      "Kết hợp lưu cục bộ với sao lưu đám mây (Google Drive) giảm rủi ro mất dữ liệu khi hỏng thiết bị.",
     ],
     lesson: [
       "Quản lý dữ liệu khoa học là kỹ năng nền tảng của công dân số.",
-      "Một cấu trúc thư mục tốt giúp tiết kiệm thời gian và tăng hiệu quả học tập.",
+      "Hiểu rõ Recycle Bin vs. Shift+Delete giúp tránh mất dữ liệu ngoài ý muốn.",
+      "Một cấu trúc thư mục tốt tiết kiệm thời gian và tăng hiệu quả học tập dài hạn.",
     ],
   },
   {
