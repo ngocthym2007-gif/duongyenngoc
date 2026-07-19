@@ -35,7 +35,6 @@ const NAV = [
   { id: "about", label: "Giới thiệu" },
   { id: "overview", label: "Tổng quan" },
   { id: "projects", label: "Dự án" },
-  { id: "evidence", label: "Minh chứng" },
   { id: "skills", label: "Kỹ năng" },
   { id: "conclusion", label: "Tổng kết" },
 ];
@@ -119,7 +118,6 @@ function Portfolio() {
             <div className="hero-cta">
               <button className="btn btn-primary" onClick={() => scrollTo("about")}>Giới thiệu <ChevronRight size={16} /></button>
               <button className="btn btn-ghost" onClick={() => scrollTo("projects")}>Dự án học tập</button>
-              <button className="btn btn-ghost" onClick={() => scrollTo("evidence")}>Minh chứng</button>
               <button className="btn btn-ghost" onClick={() => scrollTo("conclusion")}>Tổng kết</button>
             </div>
           </div>
@@ -236,25 +234,8 @@ function Portfolio() {
         </div>
       </section>
 
-      {/* ============ EVIDENCE ============ */}
-      <section id="evidence" className="section section-alt">
-        <SectionHead kicker="Evidence gallery" title="Thư viện minh chứng"
-          desc="Tổng hợp minh chứng trực quan cho các nhiệm vụ – có thể thay ảnh placeholder bằng minh chứng thật." />
-        <div className="gallery">
-          {EVIDENCE.map((e, i) => (
-            <div key={i} className="ev-card reveal">
-              <a className="ev-img ev-img-photo" href={e.file} target="_blank" rel="noreferrer">
-                <img src={EVIDENCE_IMAGES[i][0]} alt={e.title} loading="lazy" />
-              </a>
-              <div className="ev-body">
-                <h4>{e.title}</h4>
-                <p>{e.desc}</p>
-                <a className="link" href={e.file} target="_blank" rel="noreferrer">Mở file PDF <ChevronRight size={14}/></a>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
+
+
 
       {/* ============ SKILLS ============ */}
       <section id="skills" className="section">
