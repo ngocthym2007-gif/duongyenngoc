@@ -4,7 +4,7 @@ import {
   FolderTree, Search, Sparkles, Users, Video, ShieldCheck,
   GraduationCap, Mail, ArrowUp, Menu, X, ChevronRight,
   BookOpen, Target, Wrench, Image as ImageIcon, Lightbulb,
-  CheckCircle2, TrendingUp, Heart, Code2, Database, Palette,
+  CheckCircle2, TrendingUp, Heart, Code2, Database, Palette, FileText, Download,
 } from "lucide-react";
 import yenNgocAsset from "@/assets/yen-ngoc.jpg.asset.json";
 
@@ -235,14 +235,14 @@ function Portfolio() {
         <div className="gallery">
           {EVIDENCE.map((e, i) => (
             <div key={i} className="ev-card reveal">
-              <div className="ev-img" style={{ background: e.gradient }}>
-                <ImageIcon size={36} />
-                <span>Thay bằng minh chứng thật</span>
-              </div>
+              <a className="ev-img" href={e.file} target="_blank" rel="noreferrer" style={{ background: e.gradient, textDecoration: "none" }}>
+                <FileText size={36} />
+                <span>Xem PDF minh chứng</span>
+              </a>
               <div className="ev-body">
                 <h4>{e.title}</h4>
                 <p>{e.desc}</p>
-                <button className="link">Xem chi tiết <ChevronRight size={14}/></button>
+                <a className="link" href={e.file} target="_blank" rel="noreferrer">Mở file PDF <ChevronRight size={14}/></a>
               </div>
             </div>
           ))}
@@ -392,11 +392,20 @@ function ProjectCard({ p, index }: { p: Project; index: number }) {
         <Block icon={<BookOpen size={16}/>} title="Quá trình thực hiện">
           <ol className="ol">{p.process.map((x, i) => <li key={i}>{x}</li>)}</ol>
         </Block>
-        <Block icon={<ImageIcon size={16}/>} title="Sản phẩm / minh chứng">
-          <div className="ph">
-            <ImageIcon size={28}/>
+        <Block icon={<FileText size={16}/>} title="Sản phẩm / minh chứng">
+          <div className="ph pdf-ph">
+            <FileText size={28}/>
             <span>{p.evidence}</span>
+            <a className="pdf-btn" href={EVIDENCE_FILES[index - 1]} target="_blank" rel="noreferrer">
+              <Download size={14}/> Mở PDF Bài {index}
+            </a>
           </div>
+          <iframe
+            title={`Minh chứng Bài ${index}`}
+            src={EVIDENCE_FILES[index - 1]}
+            className="pdf-frame"
+            loading="lazy"
+          />
         </Block>
       </div>
 
@@ -724,13 +733,22 @@ const PROJECTS: Project[] = [
   },
 ];
 
+export const EVIDENCE_FILES = [
+  "/evidence/bai1-quan-ly-file.pdf",
+  "/evidence/bai2-tim-kiem-hoc-thuat.pdf",
+  "/evidence/bai3-prompt-engineering.pdf",
+  "/evidence/bai4-cong-tac-truc-tuyen.pdf",
+  "/evidence/bai5-sang-tao-noi-dung-ai.pdf",
+  "/evidence/bai6-ai-co-trach-nhiem.pdf",
+];
+
 const EVIDENCE = [
-  { title: "Cấu trúc thư mục môn học", desc: "Ảnh chụp hệ thống thư mục & quy tắc đặt tên nhất quán.", gradient: "linear-gradient(135deg,#ffd6e7,#cfe4ff)" },
-  { title: "Kết quả tìm kiếm học thuật", desc: "Screenshot Google Scholar & bảng đánh giá nguồn.", gradient: "linear-gradient(135deg,#cfe4ff,#e7dcff)" },
-  { title: "So sánh Prompt", desc: "Prompt ban đầu, prompt cải tiến và phản hồi của AI.", gradient: "linear-gradient(135deg,#ffe5d0,#ffd6e7)" },
-  { title: "Bảng quản lý công việc nhóm", desc: "Ảnh Trello/Notion – phân công & tiến độ nhóm.", gradient: "linear-gradient(135deg,#d6f5e6,#cfe4ff)" },
-  { title: "Sản phẩm AI sáng tạo", desc: "Video / infographic / poster do em biên tập.", gradient: "linear-gradient(135deg,#e7dcff,#ffd6e7)" },
-  { title: "Bộ nguyên tắc AI có trách nhiệm", desc: "Poster 7 nguyên tắc sử dụng AI cá nhân.", gradient: "linear-gradient(135deg,#cfe4ff,#d6f5e6)" },
+  { title: "Bài 1 – Quản lý file & thư mục", desc: "Bản PDF minh chứng hệ thống thư mục & quy tắc đặt tên.", gradient: "linear-gradient(135deg,#ffd6e7,#cfe4ff)", file: EVIDENCE_FILES[0] },
+  { title: "Bài 2 – Tìm kiếm học thuật", desc: "Bản PDF minh chứng kết quả tìm kiếm & bảng đánh giá nguồn.", gradient: "linear-gradient(135deg,#cfe4ff,#e7dcff)", file: EVIDENCE_FILES[1] },
+  { title: "Bài 3 – Prompt Engineering", desc: "Bản PDF prompt ban đầu, prompt cải tiến và phản hồi của AI.", gradient: "linear-gradient(135deg,#ffe5d0,#ffd6e7)", file: EVIDENCE_FILES[2] },
+  { title: "Bài 4 – Cộng tác trực tuyến", desc: "Bản PDF bảng công việc nhóm & phân công tiến độ.", gradient: "linear-gradient(135deg,#d6f5e6,#cfe4ff)", file: EVIDENCE_FILES[3] },
+  { title: "Bài 5 – Sáng tạo nội dung AI", desc: "Bản PDF sản phẩm truyền thông do em biên tập cùng AI.", gradient: "linear-gradient(135deg,#e7dcff,#ffd6e7)", file: EVIDENCE_FILES[4] },
+  { title: "Bài 6 – AI có trách nhiệm", desc: "Bản PDF bộ nguyên tắc & phân tích rủi ro đạo đức AI.", gradient: "linear-gradient(135deg,#cfe4ff,#d6f5e6)", file: EVIDENCE_FILES[5] },
 ];
 
 const SKILLS = [
@@ -979,4 +997,9 @@ p{margin:0; color:var(--ink-700)}
   .proj-tags{margin-left:0}
   .interest-list{grid-template-columns:1fr}
 }
+.pdf-ph{display:flex; flex-direction:column; align-items:flex-start; gap:10px; padding:16px}
+.pdf-btn{display:inline-flex; align-items:center; gap:6px; padding:8px 14px; border-radius:999px; background:linear-gradient(135deg,var(--pink-300),var(--blue-300)); color:#fff; font-weight:600; font-size:13px; text-decoration:none; box-shadow:var(--shadow-sm)}
+.pdf-btn:hover{transform:translateY(-1px)}
+.pdf-frame{width:100%; height:520px; margin-top:12px; border:1px solid var(--border); border-radius:14px; background:#fff; box-shadow:var(--shadow-sm)}
+@media (max-width: 700px){ .pdf-frame{height:380px} }
 `;
