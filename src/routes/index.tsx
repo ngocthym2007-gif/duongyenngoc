@@ -399,23 +399,27 @@ function ProjectCard({ p, index }: { p: Project; index: number }) {
         <Block icon={<BookOpen size={16}/>} title="Quá trình thực hiện">
           <ol className="ol">{p.process.map((x, i) => <li key={i}>{x}</li>)}</ol>
         </Block>
-        <Block icon={<FileText size={16}/>} title="Sản phẩm / minh chứng">
-          <div className="ph pdf-ph">
-            <FileText size={28}/>
-            <span>{p.evidence}</span>
-            <a className="pdf-btn" href={EVIDENCE_FILES[index - 1]} target="_blank" rel="noreferrer">
-              <Download size={14}/> Mở PDF Bài {index}
-            </a>
-          </div>
-          <div className="ev-shots">
-            {EVIDENCE_IMAGES[index - 1].map((src, i) => (
-              <a key={i} href={src} target="_blank" rel="noreferrer" className="ev-shot">
-                <img src={src} alt={`Minh chứng Bài ${index} - trang ${i + 1}`} loading="lazy" />
-                <span className="ev-shot-cap">Trang {i + 1}</span>
+        <div className="block block-wide">
+          <div className="block-title"><FileText size={16}/> Sản phẩm / minh chứng</div>
+          <div className="block-body">
+            <div className="ph pdf-ph">
+              <FileText size={28}/>
+              <span>{p.evidence}</span>
+              <a className="pdf-btn" href={EVIDENCE_FILES[index - 1]} target="_blank" rel="noreferrer">
+                <Download size={14}/> Mở PDF Bài {index}
               </a>
-            ))}
+            </div>
+            <div className="ev-shots">
+              {EVIDENCE_IMAGES[index - 1].map((src, i) => (
+                <a key={i} href={src} target="_blank" rel="noreferrer" className="ev-shot">
+                  <img src={src} alt={`Minh chứng Bài ${index} - trang ${i + 1}`} loading="lazy" />
+                  <span className="ev-shot-cap">Trang {i + 1}</span>
+                </a>
+              ))}
+            </div>
           </div>
-        </Block>
+        </div>
+
       </div>
 
       {p.custom && <div className="proj-custom">{p.custom}</div>}
@@ -1149,7 +1153,8 @@ p{margin:0; color:var(--ink-700)}
 .pdf-btn:hover{transform:translateY(-1px)}
 .pdf-frame{width:100%; height:520px; margin-top:12px; border:1px solid var(--border); border-radius:14px; background:#fff; box-shadow:var(--shadow-sm)}
 @media (max-width: 700px){ .pdf-frame{height:380px} }
-.ev-shots{display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:14px; margin-top:14px}
+.block-wide{grid-column:1 / -1}
+.ev-shots{display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:14px; margin-top:14px}
 .ev-shot{position:relative; display:block; border-radius:14px; overflow:hidden; border:1px solid var(--border); background:#fff; box-shadow:var(--shadow-sm); transition:transform .25s ease, box-shadow .25s ease}
 .ev-shot:hover{transform:translateY(-3px); box-shadow:var(--shadow-md)}
 .ev-shot img{display:block; width:100%; height:auto; aspect-ratio:1/1.35; object-fit:cover; object-position:top center}
