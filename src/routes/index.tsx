@@ -780,23 +780,68 @@ const PROJECTS: Project[] = [
     evidence: "Ảnh bộ nguyên tắc & bảng phân tích rủi ro đạo đức AI.",
     custom: (
       <div className="glass-card soft">
-        <h5>Bộ nguyên tắc sử dụng AI cá nhân</h5>
+        <h5>Chính sách & quan điểm AI trong đại học</h5>
+        <p className="muted">
+          AI được nhìn nhận là <b>công cụ hỗ trợ học tập</b>, <b>phương tiện tiếp cận tri thức</b> và <b>hỗ trợ sáng tạo/xử lý thông tin</b>.
+          Đồng thời đặt ra vấn đề: đạo văn, gian lận học thuật, thiếu minh bạch, phụ thuộc công nghệ — nên các trường xây dựng
+          định hướng và quy tắc sử dụng để bảo vệ trung thực học thuật.
+        </p>
+
+        <h5 style={{ marginTop: 16 }}>Thực nghiệm cá nhân với ChatGPT</h5>
+        <ul className="ul-bullet">
+          <li><b>Prompt 1:</b> Gợi ý dàn ý cho bài luận về AI trong giáo dục đại học.</li>
+          <li><b>Prompt 2:</b> Viết phần mở đầu ~150 từ theo phong cách học thuật.</li>
+          <li><b>Prompt 3:</b> Nêu 3 tác động tích cực + 2 tác động tiêu cực của AI trong giáo dục.</li>
+          <li><b>Prompt 4:</b> Viết đoạn kết luận ngắn theo phong cách học thuật.</li>
+        </ul>
+        <p className="muted">
+          Quy trình xử lý đầu ra: (1) kiểm tra độ chính xác, (2) đối chiếu tài liệu học thuật, (3) chỉnh sửa văn phong,
+          (4) bổ sung quan điểm & ví dụ cá nhân → đảm bảo bài giữ tính cá nhân và đúng đạo đức học thuật.
+        </p>
+
+        <h5 style={{ marginTop: 16 }}>Ranh giới hỗ trợ hợp lý ↔ gian lận</h5>
+        <div className="table-wrap">
+          <table className="cmp-table">
+            <thead><tr><th>Hợp lý (được khuyến khích)</th><th>Gian lận học thuật</th></tr></thead>
+            <tbody>
+              <tr><td>Gợi ý ý tưởng, dàn ý</td><td>Nộp nguyên văn nội dung AI tạo</td></tr>
+              <tr><td>Hỗ trợ tìm tài liệu</td><td>Không tự nghiên cứu hay chỉnh sửa</td></tr>
+              <tr><td>Kiểm tra lỗi diễn đạt</td><td>Không trích dẫn việc sử dụng AI</td></tr>
+              <tr><td>Xây dựng bố cục logic</td><td>Dùng AI trong kiểm tra trái quy định</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h5 style={{ marginTop: 16 }}>Bộ 7 nguyên tắc cá nhân</h5>
         <ol className="ol num">
-          <li>Không dùng AI để gian lận hoặc làm thay toàn bộ bài tập.</li>
-          <li>Luôn kiểm chứng thông tin do AI cung cấp.</li>
-          <li>Ghi rõ khi có sử dụng AI trong quá trình học tập.</li>
-          <li>Không nhập dữ liệu cá nhân hoặc thông tin nhạy cảm vào AI.</li>
-          <li>Không sao chép nguyên văn nội dung AI khi chưa kiểm tra & chỉnh sửa.</li>
-          <li>Dùng AI để hỗ trợ tư duy, không thay thế tư duy.</li>
-          <li>Chịu trách nhiệm cuối cùng với sản phẩm học tập của bản thân.</li>
+          <li>Sử dụng AI như công cụ hỗ trợ, không thay thế tư duy cá nhân.</li>
+          <li>Luôn kiểm tra và xác minh thông tin do AI cung cấp.</li>
+          <li>Không sao chép nguyên văn nội dung từ AI.</li>
+          <li>Minh bạch và trích dẫn khi sử dụng AI trong học tập.</li>
+          <li>Tôn trọng đạo đức học thuật và quyền sở hữu trí tuệ.</li>
+          <li>Kết hợp AI với tư duy phản biện và nghiên cứu độc lập.</li>
+          <li>Sử dụng AI nhằm nâng cao kiến thức và kỹ năng của bản thân.</li>
         </ol>
+
+        <h5 style={{ marginTop: 16 }}>Tác động 2 mặt lên quá trình học</h5>
+        <div className="table-wrap">
+          <table className="cmp-table">
+            <thead><tr><th>Tích cực</th><th>Tiêu cực</th></tr></thead>
+            <tbody>
+              <tr><td>Tiếp cận kiến thức nhanh hơn</td><td>Dễ phụ thuộc AI</td></tr>
+              <tr><td>Tiết kiệm thời gian nghiên cứu</td><td>Giảm khả năng tư duy độc lập</td></tr>
+              <tr><td>Cá nhân hoá việc học</td><td>Hạn chế kỹ năng viết & nghiên cứu nếu lạm dụng</td></tr>
+              <tr><td>Phát triển kỹ năng công nghệ</td><td>Rủi ro đạo văn nếu không trích dẫn AI</td></tr>
+            </tbody>
+          </table>
+        </div>
 
         <h5 style={{ marginTop: 16 }}>Phân tích rủi ro & giải pháp</h5>
         <div className="table-wrap">
           <table className="cmp-table">
             <thead><tr><th>Vấn đề</th><th>Rủi ro</th><th>Giải pháp cá nhân</th></tr></thead>
             <tbody>
-              <tr><td>Đạo văn</td><td>Copy nguyên văn AI</td><td>Viết lại bằng ngôn ngữ cá nhân</td></tr>
+              <tr><td>Đạo văn</td><td>Copy nguyên văn AI</td><td>Viết lại bằng ngôn ngữ cá nhân, trích dẫn AI</td></tr>
               <tr><td>Sai lệch thông tin</td><td>AI “bịa” dữ kiện</td><td>Đối chiếu ≥ 2 nguồn học thuật</td></tr>
               <tr><td>Thiên kiến thuật toán</td><td>Kết quả thiên lệch</td><td>Đưa nhiều góc nhìn, phản biện</td></tr>
               <tr><td>Quyền riêng tư</td><td>Rò rỉ dữ liệu cá nhân</td><td>Không nhập thông tin nhạy cảm</td></tr>
@@ -807,13 +852,14 @@ const PROJECTS: Project[] = [
       </div>
     ),
     analysis: [
-      "AI mang lại nhiều cơ hội nhưng cũng tạo ra rủi ro đạo đức học thuật.",
-      "Người học cần phát triển năng lực tự đánh giá, phản biện và kiểm chứng.",
-      "Sử dụng AI có trách nhiệm giúp bảo vệ tính trung thực và sáng tạo.",
+      "AI vừa mở ra cơ hội tiếp cận tri thức, cá nhân hoá học tập, vừa đặt ra rủi ro đạo văn, thiên kiến và phụ thuộc.",
+      "Ranh giới hợp lý vs. gian lận nằm ở việc có tự nghiên cứu, chỉnh sửa và trích dẫn AI hay không.",
+      "Người học phải chủ động fact-check, viết lại bằng ngôn ngữ của mình để tôn trọng quyền sở hữu trí tuệ.",
+      "Bộ nguyên tắc cá nhân 7 điều là “la bàn” đạo đức khi làm việc với AI trong học thuật.",
     ],
     lesson: [
-      "Trách nhiệm số là kỹ năng quan trọng trong thời đại AI.",
-      "Sử dụng AI đúng cách giúp người học phát triển bền vững hơn.",
+      "Trách nhiệm số là kỹ năng quan trọng trong thời đại AI – minh bạch việc sử dụng AI luôn tốt hơn giấu diếm.",
+      "AI kết hợp với tư duy phản biện & tự học chủ động = con đường phát triển bền vững cho sinh viên.",
     ],
   },
 ];
