@@ -118,7 +118,7 @@ function Portfolio() {
             <div className="hero-cta">
               <button className="btn btn-primary" onClick={() => scrollTo("about")}>Giới thiệu <ChevronRight size={16} /></button>
               <button className="btn btn-ghost" onClick={() => scrollTo("projects")}>Dự án học tập</button>
-              <button className="btn btn-ghost" onClick={() => scrollTo("evidence")}>Minh chứng</button>
+              <button className="btn btn-ghost" onClick={() => scrollTo("conclusion")}>Tổng kết</button>
               <button className="btn btn-ghost" onClick={() => scrollTo("conclusion")}>Tổng kết</button>
             </div>
           </div>
