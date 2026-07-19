@@ -4,7 +4,7 @@ import {
   FolderTree, Search, Sparkles, Users, Video, ShieldCheck,
   GraduationCap, Mail, ArrowUp, Menu, X, ChevronRight,
   BookOpen, Target, Wrench, Image as ImageIcon, Lightbulb,
-  CheckCircle2, TrendingUp, Heart, Code2, Database, Palette,
+  CheckCircle2, TrendingUp, Heart, Code2, Database, Palette, FileText, Download,
 } from "lucide-react";
 import yenNgocAsset from "@/assets/yen-ngoc.jpg.asset.json";
 
