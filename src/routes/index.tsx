@@ -400,12 +400,14 @@ function ProjectCard({ p, index }: { p: Project; index: number }) {
               <Download size={14}/> Mở PDF Bài {index}
             </a>
           </div>
-          <iframe
-            title={`Minh chứng Bài ${index}`}
-            src={EVIDENCE_FILES[index - 1]}
-            className="pdf-frame"
-            loading="lazy"
-          />
+          <div className="ev-shots">
+            {EVIDENCE_IMAGES[index - 1].map((src, i) => (
+              <a key={i} href={src} target="_blank" rel="noreferrer" className="ev-shot">
+                <img src={src} alt={`Minh chứng Bài ${index} - trang ${i + 1}`} loading="lazy" />
+                <span className="ev-shot-cap">Trang {i + 1}</span>
+              </a>
+            ))}
+          </div>
         </Block>
       </div>
 
