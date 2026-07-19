@@ -508,59 +508,72 @@ const PROJECTS: Project[] = [
     id: 2, icon: Search,
     title: "Bài tập 2 – Tìm kiếm và đánh giá thông tin học thuật",
     tags: ["Search operators", "Đánh giá nguồn", "Tư duy phản biện"],
-    goal: "Sử dụng toán tử tìm kiếm nâng cao và đánh giá độ tin cậy của nguồn thông tin học thuật.",
-    tools: "Google Search, Google Scholar, website trường đại học, kho tài liệu PDF.",
+    goal: "Sử dụng toán tử tìm kiếm nâng cao và khung CRAAP để đánh giá độ tin cậy nguồn học thuật.",
+    tools: "Google Scholar, Scopus/ISI, hệ thống VNU/UEB, McKinsey, PwC, Statista, Tạp chí Ngân hàng.",
     process: [
-      "Chọn chủ đề học thuật: “Ứng dụng AI trong giáo dục đại học”.",
-      "Áp dụng toán tử: site:, filetype:, intitle:, \"từ khóa chính xác\", OR, -, after:.",
-      "So sánh kết quả giữa Google, Google Scholar và website .edu.",
-      "Ghi chú lại nguồn tin cậy, năm công bố và hạn chế của mỗi nguồn.",
+      "Chọn chủ đề liên ngành: “Tác động của AI đến hành vi người tiêu dùng trong Tài chính – Ngân hàng tại Việt Nam”.",
+      "Giới hạn phạm vi 2021–2026, ưu tiên thị trường mới nổi để tăng tính thực tiễn.",
+      "Thu thập 11 nguồn: bài báo Scopus/ISI, tạp chí UEB, sách chuyên khảo, báo cáo McKinsey/PwC, Statista.",
+      "Áp dụng khung CRAAP (Currency, Relevance, Authority, Accuracy, Purpose) để sàng lọc.",
+      "Cross-check số liệu giữa nghiên cứu định lượng và báo cáo doanh nghiệp trước khi trích dẫn.",
     ],
-    evidence: "Ảnh kết quả tìm kiếm & bảng đánh giá nguồn.",
+    evidence: "Bảng 11 nguồn tham khảo, bảng đánh giá theo CRAAP, danh mục tài liệu chuẩn học thuật.",
     custom: (
       <div className="glass-card soft">
-        <h5>Toán tử tìm kiếm đã sử dụng (7 toán tử)</h5>
+        <h5>Chủ đề nghiên cứu đã chọn</h5>
+        <p className="muted">
+          <b>“Tác động của Trí tuệ nhân tạo (AI) đến hành vi người tiêu dùng trong lĩnh vực Tài chính – Ngân hàng tại Việt Nam.”</b>
+          {" "}– chủ đề liên ngành Kinh tế × Công nghệ, phạm vi 2021–2026, thị trường Việt Nam.
+        </p>
+
+        <h5 style={{ marginTop: 16 }}>Toán tử tìm kiếm đã sử dụng</h5>
         <div className="op-list">
           {[
-            ["site:", "site:edu.vn AI trong giáo dục"],
-            ["filetype:", "filetype:pdf ứng dụng AI đại học"],
-            ["intitle:", "intitle:\"prompt engineering\""],
-            ["\"…\"", "\"AI có trách nhiệm\""],
-            ["OR", "ChatGPT OR Gemini học tập"],
-            ["-", "AI giáo dục -quảng cáo"],
-            ["after:", "AI education after:2023"],
+            ["site:", "site:edu.vn AI ngân hàng Việt Nam"],
+            ["filetype:", "filetype:pdf AI consumer banking"],
+            ["intitle:", "intitle:\"AI-driven banking\""],
+            ["\"…\"", "\"hành vi người tiêu dùng\" AI"],
+            ["OR", "ChatGPT OR Gemini fintech"],
+            ["-", "AI ngân hàng -quảng cáo"],
+            ["after:", "AI banking after:2023"],
           ].map(([op, ex]) => (
-            <div key={op} className="op">
-              <b>{op}</b><span>{ex}</span>
-            </div>
+            <div key={op} className="op"><b>{op}</b><span>{ex}</span></div>
           ))}
         </div>
 
-        <h5 style={{ marginTop: 16 }}>Bảng đánh giá nguồn</h5>
+        <h5 style={{ marginTop: 16 }}>Đánh giá nguồn theo khung CRAAP</h5>
+        <ul className="ul-bullet">
+          <li><b>Currency (Thời sự):</b> 90% tài liệu xuất bản 2023–2026; dùng số liệu Statista 2025 để đảm bảo tính cập nhật.</li>
+          <li><b>Relevance (Liên quan):</b> 11 nguồn chọn lọc bám giao thoa AI × Tài chính × Marketing, tránh loãng sang lập trình thuần túy.</li>
+          <li><b>Authority (Thẩm quyền):</b> Bài Scopus/ISI + tạp chí UEB đảm bảo giá trị khoa học; McKinsey, PwC bổ sung góc nhìn chiến lược.</li>
+          <li><b>Accuracy (Chính xác):</b> Cross-check số liệu giữa PwC và nghiên cứu của Nguyễn V. A. (2025).</li>
+          <li><b>Purpose (Mục đích):</b> Kết hợp tri thức nền học thuật + dự báo thị trường của doanh nghiệp → đa chiều.</li>
+        </ul>
+
+        <h5 style={{ marginTop: 16 }}>Bảng tổng hợp & xếp hạng nguồn</h5>
         <div className="table-wrap">
           <table className="cmp-table">
-            <thead>
-              <tr><th>Nguồn</th><th>Tác giả / Tổ chức</th><th>Năm</th><th>Tin cậy</th><th>Lý do chọn</th><th>Hạn chế</th></tr>
-            </thead>
+            <thead><tr><th>Loại nguồn</th><th>Ví dụ</th><th>Ưu điểm</th><th>Hạn chế</th></tr></thead>
             <tbody>
-              <tr><td>Google Scholar</td><td>Bài báo peer-reviewed</td><td>2024</td><td>Cao</td><td>Có bình duyệt học thuật</td><td>Khó đọc với người mới</td></tr>
-              <tr><td>UNESCO Report</td><td>UNESCO</td><td>2023</td><td>Rất cao</td><td>Tổ chức quốc tế uy tín</td><td>Góc nhìn tổng quát</td></tr>
-              <tr><td>Website .edu.vn</td><td>Trường đại học</td><td>2024</td><td>Cao</td><td>Nội dung học thuật chính thống</td><td>Số lượng bài còn ít</td></tr>
-              <tr><td>Báo điện tử phổ thông</td><td>Toà soạn</td><td>2025</td><td>Trung bình</td><td>Cập nhật nhanh, dễ đọc</td><td>Cần kiểm chứng chéo</td></tr>
-              <tr><td>Blog cá nhân</td><td>Không rõ tác giả</td><td>—</td><td>Thấp</td><td>Chỉ dùng tham khảo ý tưởng</td><td>Không có kiểm chứng</td></tr>
+              <tr><td>Học thuật (Scopus/ISI)</td><td>Journal of Economic Studies</td><td>Bình duyệt khắt khe, tin cậy tuyệt đối</td><td>Ngôn ngữ chuyên sâu khó tiếp cận</td></tr>
+              <tr><td>Sách chuyên khảo</td><td>Kotler – Marketing 5.0; Đào V. H. – Fintech</td><td>Tính hệ thống cao, kiến thức nền</td><td>Có thể chậm so với tốc độ AI</td></tr>
+              <tr><td>Báo cáo tổ chức</td><td>McKinsey 2024, PwC Vietnam 2023</td><td>Sát thực tế thị trường, dữ liệu diện rộng</td><td>Thiên về dự báo, thiếu chi tiết kỹ thuật</td></tr>
+              <tr><td>Nguồn mở uy tín</td><td>Tạp chí Ngân hàng, Statista</td><td>Cập nhật rất nhanh</td><td>Thiếu nghiên cứu thực nghiệm sâu</td></tr>
             </tbody>
           </table>
         </div>
       </div>
     ),
     analysis: [
-      "Tìm kiếm hiệu quả cần chiến lược, không chỉ nhập từ khóa.",
-      "Toán tử nâng cao thu hẹp phạm vi, tăng chất lượng kết quả.",
-      "Nguồn học thuật, báo cáo tổ chức uy tín đáng tin hơn nguồn ẩn danh.",
+      "Chủ đề liên ngành AI × Tài chính – Ngân hàng đòi hỏi kết hợp cả lý thuyết hành vi và biến số công nghệ.",
+      "Khung CRAAP giúp sàng lọc 11 nguồn từ Scopus, UEB, McKinsey, PwC, Statista một cách hệ thống.",
+      "Đối chiếu chéo giữa báo cáo doanh nghiệp và bài báo bình duyệt làm tăng độ chính xác của dữ liệu.",
+      "Trích dẫn chuẩn (Harvard) cho cả sách, tạp chí, báo cáo và tài liệu bổ sung → chuyên nghiệp học thuật.",
     ],
     lesson: [
-      "Luôn kiểm chứng thông tin trước khi sử dụng.",
-      "Không phụ thuộc vào một nguồn duy nhất; đối chiếu nhiều góc nhìn.",
+      "Nguồn tin cậy đến từ kết hợp: học thuật bình duyệt + báo cáo tổ chức uy tín + dữ liệu thống kê mới.",
+      "Chiến lược tìm kiếm quan trọng hơn số lượng từ khóa: cần phạm vi, khung đánh giá và cross-check.",
+      "Không phụ thuộc một nguồn duy nhất; luôn đối chiếu ≥ 2 nguồn để phản biện.",
     ],
   },
   {
