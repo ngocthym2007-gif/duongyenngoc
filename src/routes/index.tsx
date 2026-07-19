@@ -724,13 +724,22 @@ const PROJECTS: Project[] = [
   },
 ];
 
+export const EVIDENCE_FILES = [
+  "/evidence/bai1-quan-ly-file.pdf",
+  "/evidence/bai2-tim-kiem-hoc-thuat.pdf",
+  "/evidence/bai3-prompt-engineering.pdf",
+  "/evidence/bai4-cong-tac-truc-tuyen.pdf",
+  "/evidence/bai5-sang-tao-noi-dung-ai.pdf",
+  "/evidence/bai6-ai-co-trach-nhiem.pdf",
+];
+
 const EVIDENCE = [
-  { title: "Cấu trúc thư mục môn học", desc: "Ảnh chụp hệ thống thư mục & quy tắc đặt tên nhất quán.", gradient: "linear-gradient(135deg,#ffd6e7,#cfe4ff)" },
-  { title: "Kết quả tìm kiếm học thuật", desc: "Screenshot Google Scholar & bảng đánh giá nguồn.", gradient: "linear-gradient(135deg,#cfe4ff,#e7dcff)" },
-  { title: "So sánh Prompt", desc: "Prompt ban đầu, prompt cải tiến và phản hồi của AI.", gradient: "linear-gradient(135deg,#ffe5d0,#ffd6e7)" },
-  { title: "Bảng quản lý công việc nhóm", desc: "Ảnh Trello/Notion – phân công & tiến độ nhóm.", gradient: "linear-gradient(135deg,#d6f5e6,#cfe4ff)" },
-  { title: "Sản phẩm AI sáng tạo", desc: "Video / infographic / poster do em biên tập.", gradient: "linear-gradient(135deg,#e7dcff,#ffd6e7)" },
-  { title: "Bộ nguyên tắc AI có trách nhiệm", desc: "Poster 7 nguyên tắc sử dụng AI cá nhân.", gradient: "linear-gradient(135deg,#cfe4ff,#d6f5e6)" },
+  { title: "Bài 1 – Quản lý file & thư mục", desc: "Bản PDF minh chứng hệ thống thư mục & quy tắc đặt tên.", gradient: "linear-gradient(135deg,#ffd6e7,#cfe4ff)", file: EVIDENCE_FILES[0] },
+  { title: "Bài 2 – Tìm kiếm học thuật", desc: "Bản PDF minh chứng kết quả tìm kiếm & bảng đánh giá nguồn.", gradient: "linear-gradient(135deg,#cfe4ff,#e7dcff)", file: EVIDENCE_FILES[1] },
+  { title: "Bài 3 – Prompt Engineering", desc: "Bản PDF prompt ban đầu, prompt cải tiến và phản hồi của AI.", gradient: "linear-gradient(135deg,#ffe5d0,#ffd6e7)", file: EVIDENCE_FILES[2] },
+  { title: "Bài 4 – Cộng tác trực tuyến", desc: "Bản PDF bảng công việc nhóm & phân công tiến độ.", gradient: "linear-gradient(135deg,#d6f5e6,#cfe4ff)", file: EVIDENCE_FILES[3] },
+  { title: "Bài 5 – Sáng tạo nội dung AI", desc: "Bản PDF sản phẩm truyền thông do em biên tập cùng AI.", gradient: "linear-gradient(135deg,#e7dcff,#ffd6e7)", file: EVIDENCE_FILES[4] },
+  { title: "Bài 6 – AI có trách nhiệm", desc: "Bản PDF bộ nguyên tắc & phân tích rủi ro đạo đức AI.", gradient: "linear-gradient(135deg,#cfe4ff,#d6f5e6)", file: EVIDENCE_FILES[5] },
 ];
 
 const SKILLS = [
