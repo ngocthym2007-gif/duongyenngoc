@@ -805,7 +805,11 @@ p{margin:0; color:var(--ink-700)}
 
 .hero-card{background:#fff; border:1px solid var(--border); border-radius:28px; padding:28px; box-shadow:var(--shadow-md); text-align:center; position:relative}
 .avatar-wrap{display:inline-block; position:relative; margin-bottom:14px}
-.avatar{width:110px; height:110px; border-radius:50%; background:linear-gradient(135deg,var(--pink-200),var(--blue-200)); display:flex; align-items:center; justify-content:center; font-family:'Playfair Display',serif; font-size:2.4rem; color:var(--ink-900); font-weight:700}
+.avatar{width:110px; height:110px; border-radius:50%; background:linear-gradient(135deg,var(--pink-200),var(--blue-200)); display:flex; align-items:center; justify-content:center; font-family:'Playfair Display',serif; font-size:2.4rem; color:var(--ink-900); font-weight:700; overflow:hidden}
+.avatar.avatar-photo{padding:0}
+.avatar.avatar-photo img{width:100%; height:100%; object-fit:cover; display:block}
+.about-avatar.about-avatar-photo{overflow:hidden; padding:0}
+.about-avatar.about-avatar-photo img{width:100%; height:100%; object-fit:cover; display:block; border-radius:50%}
 .avatar-ring{position:absolute; inset:-8px; border-radius:50%; border:2px dashed var(--pink-300); animation:spin 22s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .hero-tags{display:flex; flex-wrap:wrap; gap:6px; justify-content:center; margin:14px 0 18px}
