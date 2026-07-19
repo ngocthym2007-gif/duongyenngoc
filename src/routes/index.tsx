@@ -580,57 +580,61 @@ const PROJECTS: Project[] = [
     id: 3, icon: Sparkles,
     title: "Bài tập 3 – Viết Prompt hiệu quả cho các tác vụ học tập",
     tags: ["Prompt Engineering", "So sánh", "Tư duy hệ thống"],
-    goal: "Viết prompt rõ ràng, cụ thể để AI trả lời đúng mục tiêu học tập.",
+    goal: "Thiết kế 3 cấp prompt (Cơ bản – Cải tiến – Nâng cao) cho các tác vụ học tập điển hình.",
     tools: "ChatGPT, Gemini, Claude.",
     process: [
-      "Viết prompt ban đầu ngắn, chung chung.",
-      "Viết prompt cải tiến: vai trò, bối cảnh, yêu cầu, định dạng, tiêu chí đánh giá.",
-      "Chạy thử nhiều lần và so sánh kết quả.",
-      "Rút ra công thức prompt cá nhân: Role – Context – Task – Format – Criteria.",
+      "Chọn 3 tác vụ học tập điển hình: tóm tắt tài liệu học thuật, giải thích khái niệm phức tạp, tạo bộ câu hỏi ôn tập.",
+      "Viết Prompt Cơ bản – Cải tiến – Nâng cao cho mỗi tác vụ.",
+      "Chạy thử trên ChatGPT, ghi lại phản hồi và so sánh chất lượng.",
+      "Rút ra bộ nguyên tắc: Đủ – Thử sai – Sử dụng ví dụ; và công thức Role – Context – Task – Format – Criteria.",
     ],
-    evidence: "Ảnh chụp prompt ban đầu, prompt cải tiến và kết quả AI trả về.",
+    evidence: "Ảnh phản hồi ChatGPT cho 3 cấp prompt, bảng so sánh chất lượng.",
     custom: (
       <div className="glass-card soft">
-        <div className="two-col">
-          <div className="prompt-box">
-            <span className="prompt-tag warn">Prompt ban đầu</span>
-            <p>“Viết cho tôi bài về AI trong giáo dục.”</p>
-          </div>
-          <div className="prompt-box">
-            <span className="prompt-tag good">Prompt cải tiến</span>
-            <p>
-              “Hãy đóng vai một giảng viên đại học ngành Kinh tế. Viết bài phân tích 500 từ về
-              <b> ứng dụng AI trong giáo dục đại học tại Việt Nam</b>, dành cho sinh viên năm nhất.
-              Trình bày theo cấu trúc: mở bài – 3 luận điểm có ví dụ thực tế – kết luận.
-              Ngôn ngữ học thuật, có ít nhất 2 dẫn chứng và 1 phản biện.”
-            </p>
-          </div>
+        <h5>Ba tác vụ học tập được thử nghiệm</h5>
+        <ol className="ol num">
+          <li><b>Tóm tắt tài liệu học thuật</b> – xử lý khối lượng kiến thức lớn, nắm luận điểm chính.</li>
+          <li><b>Giải thích khái niệm phức tạp</b> (ví dụ: <i>lạm phát</i>) – chuyển định nghĩa khô khan thành ví dụ dễ hiểu.</li>
+          <li><b>Tạo bộ câu hỏi ôn tập</b> – tự kiểm tra kiến thức trước kỳ thi.</li>
+        </ol>
+
+        <h5 style={{ marginTop: 16 }}>Ba cấp prompt cho tác vụ tóm tắt</h5>
+        <div className="prompt-stack">
+          <div className="prompt-box"><span className="prompt-tag warn">Cơ bản</span><p>“Tóm tắt văn bản sau giúp tôi: [dán nội dung].”</p></div>
+          <div className="prompt-box"><span className="prompt-tag">Cải tiến</span><p>“Tóm tắt văn bản dưới đây trong ~200 chữ. Tập trung <b>phương pháp nghiên cứu</b> và <b>kết quả chính</b>. Trình bày dạng đầu dòng.”</p></div>
+          <div className="prompt-box"><span className="prompt-tag good">Nâng cao</span><p>“Bạn là chuyên gia tóm tắt tài liệu khoa học. Đọc văn bản và lập bảng gồm: 1) Mục tiêu, 2) Phương pháp, 3) Phát hiện chính, 4) Hạn chế. Sau đó nhận xét tính ứng dụng của nghiên cứu.”</p></div>
         </div>
 
-        <h5 style={{ marginTop: 16 }}>Bảng so sánh</h5>
+        <h5 style={{ marginTop: 16 }}>Bảng so sánh chất lượng 3 cấp prompt</h5>
         <div className="table-wrap">
           <table className="cmp-table">
-            <thead><tr><th>Tiêu chí</th><th>Prompt ban đầu</th><th>Prompt cải tiến</th><th>Nhận xét</th></tr></thead>
+            <thead><tr><th>Loại prompt</th><th>Độ rõ ràng</th><th>Cấu trúc câu trả lời</th><th>Mức độ hữu ích</th></tr></thead>
             <tbody>
-              <tr><td>Độ rõ ràng</td><td>Mơ hồ</td><td>Rõ vai trò & mục tiêu</td><td>Cải tiến hơn hẳn</td></tr>
-              <tr><td>Vai trò</td><td>Không có</td><td>Giảng viên đại học</td><td>Kết quả có chiều sâu học thuật</td></tr>
-              <tr><td>Bối cảnh</td><td>Thiếu</td><td>Giáo dục ĐH Việt Nam</td><td>Nội dung sát thực tế hơn</td></tr>
-              <tr><td>Định dạng đầu ra</td><td>Không quy định</td><td>Mở – luận điểm – kết</td><td>Dễ đọc, dễ đánh giá</td></tr>
-              <tr><td>Mức chính xác</td><td>Chung chung</td><td>Có dẫn chứng, phản biện</td><td>Tăng tính học thuật</td></tr>
-              <tr><td>Khả năng kiểm soát</td><td>Thấp</td><td>Cao</td><td>Dễ chỉnh sửa lặp lại</td></tr>
+              <tr><td>Cơ bản</td><td>Thấp</td><td>Thiếu cấu trúc</td><td>Trung bình</td></tr>
+              <tr><td>Cải tiến</td><td>Khá rõ</td><td>Có cấu trúc</td><td>Khá hữu ích</td></tr>
+              <tr><td>Nâng cao</td><td>Rất rõ ràng</td><td>Cấu trúc tốt</td><td>Rất hữu ích</td></tr>
             </tbody>
           </table>
         </div>
+
+        <h5 style={{ marginTop: 16 }}>Nguyên tắc viết prompt hiệu quả</h5>
+        <ul className="ul-bullet">
+          <li><b>Đủ:</b> cung cấp đủ thông tin đầu vào, đối tượng mục tiêu và định dạng mong muốn.</li>
+          <li><b>Thử sai:</b> nếu lần 1 chưa tốt, bổ sung ràng buộc thay vì viết lại từ đầu.</li>
+          <li><b>Sử dụng ví dụ:</b> đưa 1–2 mẫu đầu ra để AI bắt chước đúng phong cách cần.</li>
+          <li><b>Chuỗi tư duy (CoT):</b> yêu cầu AI “suy nghĩ từng bước” để giảm sai sót logic.</li>
+        </ul>
       </div>
     ),
     analysis: [
-      "Prompt cải tiến giúp AI hiểu rõ vai trò, phạm vi và cách trình bày.",
-      "AI phản hồi dựa trên ngữ cảnh & độ cụ thể của yêu cầu – càng rõ càng đúng.",
-      "Prompt Engineering biến AI thành trợ lý tư duy, không phải công cụ làm thay.",
+      "Prompt càng chi tiết, phản hồi AI càng có tổ chức và hữu ích – Prompt Nâng cao vượt trội nhờ đóng vai + chuỗi tư duy.",
+      "Cung cấp vai trò giúp AI giới hạn phạm vi kiến thức và phong cách ngôn ngữ phù hợp.",
+      "Yêu cầu định dạng đầu ra giúp tiết kiệm thời gian biên tập và dễ đánh giá kết quả.",
+      "Kỹ thuật đóng vai + dẫn dắt tư duy giúp cá nhân hóa nội dung theo nhu cầu học thuật cụ thể.",
     ],
     lesson: [
-      "Muốn AI trả lời tốt, phải đặt câu hỏi tốt.",
-      "Prompt hiệu quả cần: vai trò – bối cảnh – nhiệm vụ – tiêu chí – định dạng.",
+      "Muốn AI trả lời tốt, phải đặt câu hỏi tốt – đầu tư vào prompt tiết kiệm gấp nhiều lần thời gian biên tập.",
+      "Công thức cá nhân: Vai trò – Bối cảnh – Nhiệm vụ – Định dạng – Tiêu chí đánh giá.",
     ],
   },
   {
