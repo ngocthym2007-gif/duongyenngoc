@@ -153,7 +153,7 @@ function Portfolio() {
           desc="Một chút về em và mục tiêu xây dựng Portfolio này." />
         <div className="about-grid">
           <div className="about-card reveal">
-            <div className="about-avatar">YN</div>
+            <div className="about-avatar about-avatar-photo"><img src={AVATAR_URL} alt="Dương Thị Yến Ngọc" /></div>
             <h3>Dương Thị Yến Ngọc</h3>
             <p className="muted">MSV 25051270 • Lớp QH2025E KTQT 11</p>
             <ul className="about-info">
